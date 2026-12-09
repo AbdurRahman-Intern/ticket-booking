@@ -1,0 +1,87 @@
+/* AET Tickets design system. Change brand colours HERE and the whole app follows. */
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@source '../views';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #0b1f3a;
+    --color-brand: #2563eb;
+    --color-sky-brand: #0ea5e9;
+    --color-success: #16a34a;
+    --color-warning: #f59e0b;
+    --color-danger: #dc2626;
+
+    /* These switch between light and dark through the variables below. */
+    --color-page: var(--page);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-soft: var(--soft);
+    --color-line: var(--line);
+
+    /* Names used by the starter kit's authentication screens. */
+    --color-background: var(--page);
+    --color-foreground: var(--ink);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--soft);
+    --color-card: var(--surface);
+    --color-border: var(--line);
+    --color-ring: #2563eb;
+    --color-primary: var(--ink);
+    --color-destructive: #dc2626;
+}
+
+:root {
+    --page: #f8fafc;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --soft: #64748b;
+    --line: #e2e8f0;
+    --muted: #f1f5f9;
+}
+
+.dark {
+    --page: #07111f;
+    --surface: #0d1b2e;
+    --ink: #e8eef7;
+    --soft: #94a6bf;
+    --line: #1f3049;
+    --muted: #14253d;
+}
+
+@layer base {
+    * {
+        @apply border-line;
+    }
+
+    body {
+        @apply bg-page text-ink;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    :root,
+    .dark {
+        --page: #ffffff;
+        --surface: #ffffff;
+        --ink: #000000;
+        --soft: #444444;
+        --line: #cccccc;
+    }
+}
