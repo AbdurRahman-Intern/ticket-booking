@@ -4,6 +4,9 @@ import {
     Bar,
     BarChart,
     CartesianGrid,
+    ComposedChart,
+    Legend,
+    Line,
     ResponsiveContainer,
     Tooltip,
     XAxis,
@@ -90,15 +93,15 @@ export default function ChartCard({
                             {area ? (
                                 <Area
                                     dataKey="value"
-                                    stroke="#2563eb"
-                                    fill="#2563eb"
+                                    stroke="#d91d2e"
+                                    fill="#d91d2e"
                                     fillOpacity={0.12}
                                     strokeWidth={2}
                                 />
                             ) : (
                                 <Bar
                                     dataKey="value"
-                                    fill="#2563eb"
+                                    fill="#d91d2e"
                                     radius={[4, 4, 0, 0]}
                                     maxBarSize={36}
                                 />
@@ -108,5 +111,69 @@ export default function ChartCard({
                 </div>
             )}
         </Card>
+    );
+}
+
+/** Bars for bookings and a line for tickets issued, per day. */
+export function TrendChart({
+    bookings,
+    tickets,
+}: {
+    bookings: ChartData['data'];
+    tickets: ChartData['data'];
+}) {
+    const data = bookings.map((b, i) => ({
+        label: b.label,
+        Bookings: b.value,
+        'Tickets issued': tickets[i]?.value ?? 0,
+    }));
+
+    return (
+        <div className="h-80">
+            <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart
+                    data={data}
+                    margin={{ left: -16, right: 4, top: 4 }}
+                >
+                    <CartesianGrid vertical={false} stroke="var(--line)" />
+                    <XAxis
+                        dataKey="label"
+                        tick={{ fontSize: 11, fill: 'var(--soft)' }}
+                        tickLine={false}
+                        axisLine={false}
+                        interval="preserveStartEnd"
+                    />
+                    <YAxis
+                        tick={{ fontSize: 11, fill: 'var(--soft)' }}
+                        tickLine={false}
+                        axisLine={false}
+                        allowDecimals={false}
+                    />
+                    <Tooltip
+                        cursor={{ fill: 'rgba(100,116,139,0.08)' }}
+                        contentStyle={{
+                            background: 'var(--surface)',
+                            border: '1px solid var(--line)',
+                            borderRadius: 8,
+                            fontSize: 12,
+                        }}
+                    />
+                    <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+                    <Bar
+                        dataKey="Bookings"
+                        fill="#d91d2e"
+                        fillOpacity={0.25}
+                        radius={[4, 4, 0, 0]}
+                        maxBarSize={28}
+                    />
+                    <Line
+                        dataKey="Tickets issued"
+                        stroke="#d91d2e"
+                        strokeWidth={2}
+                        dot={{ r: 2.5 }}
+                    />
+                </ComposedChart>
+            </ResponsiveContainer>
+        </div>
     );
 }

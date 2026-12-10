@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactElement } from 'react';
 import { cn } from '@/lib/utils';
 
 const variants = {
-    default: 'bg-brand text-white hover:bg-blue-700 shadow-sm',
+    default: 'bg-brand text-white hover:bg-brand-dark shadow-sm',
     secondary:
         'bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
     outline:

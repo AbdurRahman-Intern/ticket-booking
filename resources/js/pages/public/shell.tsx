@@ -10,10 +10,11 @@ import {
     Phone,
     X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Logo, ThemeToggle } from '@/components/aet/ui';
 import { buttonClasses } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const links = [
     ['Home', '/#home'],
@@ -32,16 +33,31 @@ export default function PublicShell({
     children: ReactNode;
 }) {
     const [open, setOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const signedIn = Boolean(usePage().props.auth.user);
     const social = [
         { url: content?.facebook_url, icon: Facebook, label: 'Facebook' },
         { url: content?.instagram_url, icon: Instagram, label: 'Instagram' },
         { url: content?.linkedin_url, icon: Linkedin, label: 'LinkedIn' },
     ];
+
+    // The header gains a border and shadow once the page is scrolled.
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 8);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
     const login = (
         <Link
             href={signedIn ? '/dashboard' : '/login'}
-            className={buttonClasses('default', 'sm')}
+            className={buttonClasses(
+                'default',
+                'default',
+                'rounded-full px-5 shadow-md shadow-brand/25',
+            )}
         >
             {signedIn ? 'Dashboard' : 'Agency Login'}
         </Link>
@@ -49,31 +65,42 @@ export default function PublicShell({
 
     return (
         <div className="flex min-h-screen flex-col">
-            <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-                <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
-                    <Link href="/">
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+            >
+                Skip to content
+            </a>
+            <header
+                className={cn(
+                    'sticky top-0 z-40 border-b bg-surface/85 backdrop-blur-xl transition-shadow',
+                    scrolled ? 'border-line shadow-sm' : 'border-transparent',
+                )}
+            >
+                <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4 sm:px-6">
+                    <Link href="/" aria-label="AET Tickets home">
                         <Logo />
                     </Link>
                     <nav
                         aria-label="Website"
-                        className="ml-auto hidden items-center gap-5 text-sm font-medium text-soft lg:flex"
+                        className="ml-auto hidden items-center gap-1 text-sm font-semibold lg:flex"
                     >
                         {links.map(([label, href]) => (
                             <a
                                 key={label}
                                 href={href}
-                                className="hover:text-ink"
+                                className="rounded-full px-3.5 py-2 text-ink/75 transition-colors hover:bg-brand-soft hover:text-brand"
                             >
                                 {label}
                             </a>
                         ))}
                     </nav>
-                    <div className="ml-auto flex items-center gap-2 lg:ml-2">
+                    <div className="ml-auto flex items-center gap-2 lg:ml-3">
                         <ThemeToggle />
                         <span className="hidden sm:block">{login}</span>
                         <button
                             type="button"
-                            className="cursor-pointer p-2 lg:hidden"
+                            className="cursor-pointer rounded-lg p-2 hover:bg-slate-500/10 lg:hidden"
                             aria-label="Menu"
                             aria-expanded={open}
                             onClick={() => setOpen(!open)}
@@ -89,32 +116,39 @@ export default function PublicShell({
                 {open && (
                     <nav
                         aria-label="Website mobile"
-                        className="space-y-1 border-t border-line p-4 lg:hidden"
+                        className="space-y-1 border-t border-line bg-surface p-4 lg:hidden"
                     >
                         {links.map(([label, href]) => (
                             <a
                                 key={label}
                                 href={href}
                                 onClick={() => setOpen(false)}
-                                className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-500/10"
+                                className="block rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-brand-soft hover:text-brand"
                             >
                                 {label}
                             </a>
                         ))}
-                        {login}
+                        <div className="pt-2">{login}</div>
                     </nav>
                 )}
             </header>
 
-            <main className="flex-1">{children}</main>
+            <main id="main" className="flex-1">
+                {children}
+            </main>
 
-            <footer className="bg-navy text-sm text-slate-300">
-                <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="space-y-3">
+            <footer className="relative bg-[#08142a] text-sm text-slate-300">
+                <div
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7a0d18] via-brand to-[#ff7a59]"
+                />
+                <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+                    <div className="space-y-4">
                         <Logo light />
-                        <p className="text-slate-400">
+                        <p className="max-w-xs text-slate-400">
                             A B2B flight booking platform for professional
-                            travel agencies.
+                            travel agencies, operated by Afghan Etimad Travel
+                            Agency.
                         </p>
                         <div className="flex gap-2">
                             {social.map(({ url, icon: Icon, label }) =>
@@ -125,7 +159,7 @@ export default function PublicShell({
                                         target="_blank"
                                         rel="noreferrer"
                                         aria-label={label}
-                                        className="rounded-lg bg-white/10 p-2 hover:bg-white/20"
+                                        className="rounded-full bg-white/10 p-2.5 transition-colors hover:bg-brand"
                                     >
                                         <Icon className="size-4" />
                                     </a>
@@ -133,7 +167,7 @@ export default function PublicShell({
                                     <span
                                         key={label}
                                         title={`${label}: not set yet`}
-                                        className="rounded-lg bg-white/5 p-2 text-slate-500"
+                                        className="rounded-full bg-white/5 p-2.5 text-slate-500"
                                     >
                                         <Icon className="size-4" />
                                     </span>
@@ -142,13 +176,16 @@ export default function PublicShell({
                         </div>
                     </div>
                     <div>
-                        <h2 className="mb-3 font-semibold text-white">
+                        <h2 className="mb-4 font-display font-bold text-white">
                             Quick links
                         </h2>
-                        <ul className="space-y-2">
+                        <ul className="space-y-2.5">
                             {links.map(([label, href]) => (
                                 <li key={label}>
-                                    <a href={href} className="hover:text-white">
+                                    <a
+                                        href={href}
+                                        className="transition-colors hover:text-white"
+                                    >
                                         {label}
                                     </a>
                                 </li>
@@ -156,34 +193,34 @@ export default function PublicShell({
                         </ul>
                     </div>
                     <div>
-                        <h2 className="mb-3 font-semibold text-white">
+                        <h2 className="mb-4 font-display font-bold text-white">
                             Services
                         </h2>
-                        <ul className="space-y-2">
+                        <ul className="space-y-2.5">
                             <li>Flight search</li>
                             <li>Agency partnerships</li>
                             <li>Reservation management</li>
-                            <li>Refund assistance</li>
+                            <li>Cancellation and refunds</li>
                         </ul>
                     </div>
                     <div>
-                        <h2 className="mb-3 font-semibold text-white">
+                        <h2 className="mb-4 font-display font-bold text-white">
                             Contact
                         </h2>
-                        <ul className="space-y-2">
-                            <li className="flex gap-2">
-                                <Mail className="size-4" />{' '}
+                        <ul className="space-y-3">
+                            <li className="flex gap-2.5">
+                                <Mail className="mt-0.5 size-4 shrink-0 text-brand" />{' '}
                                 {content?.contact_email ?? 'See the home page'}
                             </li>
                             {content && (
-                                <li className="flex gap-2">
-                                    <Phone className="size-4" />{' '}
+                                <li className="flex gap-2.5">
+                                    <Phone className="mt-0.5 size-4 shrink-0 text-brand" />{' '}
                                     {content.contact_phone}
                                 </li>
                             )}
                             {content && (
-                                <li className="flex gap-2">
-                                    <MapPin className="size-4" />{' '}
+                                <li className="flex gap-2.5">
+                                    <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />{' '}
                                     {content.contact_address}
                                 </li>
                             )}
@@ -191,12 +228,12 @@ export default function PublicShell({
                     </div>
                 </div>
                 <div className="border-t border-white/10">
-                    <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-4 text-xs text-slate-400">
+                    <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:px-6">
                         <span>
                             © {new Date().getFullYear()} AET Tickets, Afghan
                             Etimad Travel Agency.
                         </span>
-                        <span className="flex gap-4">
+                        <span className="flex gap-5">
                             <Link href="/privacy" className="hover:text-white">
                                 Privacy policy
                             </Link>

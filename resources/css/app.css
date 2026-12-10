@@ -1,6 +1,7 @@
 /* AET Tickets design system. Change brand colours HERE and the whole app follows. */
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 
 @source '../views';
 
@@ -8,9 +9,14 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display:
+        'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui,
+        sans-serif;
 
     --color-navy: #0b1f3a;
-    --color-brand: #2563eb;
+    --color-brand: #d91d2e;
+    --color-brand-dark: #b0121f;
+    --color-brand-soft: var(--brand-soft);
     --color-sky-brand: #0ea5e9;
     --color-success: #16a34a;
     --color-warning: #f59e0b;
@@ -30,13 +36,15 @@
     --color-muted-foreground: var(--soft);
     --color-card: var(--surface);
     --color-border: var(--line);
-    --color-ring: #2563eb;
+    --color-ring: #d91d2e;
     --color-primary: var(--ink);
     --color-destructive: #dc2626;
 }
 
 :root {
-    --page: #f8fafc;
+    --page: #f4f6fb;
+    --brand-soft: #fdecee;
+    --side: #ffffff;
     --surface: #ffffff;
     --ink: #0f172a;
     --soft: #64748b;
@@ -46,11 +54,19 @@
 
 .dark {
     --page: #07111f;
+    --brand-soft: #3a1118;
+    --side: #0a1626;
     --surface: #0d1b2e;
     --ink: #e8eef7;
     --soft: #94a6bf;
     --line: #1f3049;
     --muted: #14253d;
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display);
+    }
 }
 
 @layer base {

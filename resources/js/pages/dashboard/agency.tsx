@@ -1,24 +1,32 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     BookOpen,
+    Clock,
     CreditCard,
     Megaphone,
+    RotateCcw,
     Search,
     Ticket,
+    TrendingUp,
     Wallet,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import FlightSearchForm from '@/components/aet/flight-search';
+import {
+    HeroBanner,
+    Panel,
+    QuickActions,
+    StatTile,
+} from '@/components/aet/dashboard';
+import type { Tone } from '@/components/aet/dashboard';
 import {
     CurrencyDisplay,
     EmptyState,
-    PageHeader,
-    StatisticsCard,
     StatusBadge,
     WalletCard,
 } from '@/components/aet/ui';
-import { buttonClasses } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { TransactionList } from '@/pages/dashboard/admin';
+import { formatMoney } from '@/lib/format';
 import type { MoneyValue, StatData } from '@/types';
 
 type Props = {
@@ -46,6 +54,14 @@ type Props = {
     announcements: { id: number; title: string; body: string }[];
 };
 
+const statStyle: Record<string, { icon: LucideIcon; tone: Tone }> = {
+    booking: { icon: BookOpen, tone: 'red' },
+    ticket: { icon: Ticket, tone: 'blue' },
+    clock: { icon: Clock, tone: 'amber' },
+    refund: { icon: RotateCcw, tone: 'violet' },
+    sales: { icon: TrendingUp, tone: 'green' },
+};
+
 export default function AgencyDashboard({
     agency,
     wallet,
@@ -57,33 +73,27 @@ export default function AgencyDashboard({
     const { permissions } = usePage().props.auth;
     const quick = [
         {
-            label: 'Search Flights',
+            label: 'Search flights',
             href: '/flights',
             icon: Search,
             permission: 'flights.search',
         },
         {
-            label: 'Register Payment',
+            label: 'Register payment',
             href: '/deposits',
             icon: CreditCard,
             permission: 'deposits.create',
         },
         {
-            label: 'View Wallet',
+            label: 'My wallet',
             href: '/transactions',
             icon: Wallet,
             permission: 'wallet.view',
         },
         {
-            label: 'My Bookings',
+            label: 'My bookings',
             href: '/bookings',
             icon: BookOpen,
-            permission: 'bookings.view',
-        },
-        {
-            label: 'My Tickets',
-            href: '/tickets',
-            icon: Ticket,
             permission: 'bookings.view',
         },
     ].filter((q) => permissions.includes(q.permission));
@@ -91,23 +101,30 @@ export default function AgencyDashboard({
     return (
         <>
             <Head title="Dashboard" />
-            <PageHeader
-                title={agency.name}
-                description={`Agency reference ${agency.code}`}
-            >
-                {agency.logo_path && (
-                    <img
-                        src={`/storage/${agency.logo_path}`}
-                        alt={`${agency.name} logo`}
-                        className="h-10"
+            <div className="grid gap-5 lg:grid-cols-12">
+                <div className={wallet ? 'lg:col-span-7' : 'lg:col-span-12'}>
+                    <HeroBanner
+                        eyebrow={`Agency reference ${agency.code}`}
+                        title={`Welcome, ${agency.name}`}
+                        text="Search fares, hold funds from your wallet and issue tickets in a few steps."
                     />
+                </div>
+                {wallet && (
+                    <div className="lg:col-span-5">
+                        <WalletCard
+                            available={wallet.available}
+                            reserved={wallet.reserved}
+                            currency={wallet.currency}
+                            pending={wallet.pendingDeposits}
+                        />
+                    </div>
                 )}
-            </PageHeader>
+            </div>
 
             {announcements.map((a) => (
                 <div
                     key={a.id}
-                    className="flex gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm dark:border-blue-900 dark:bg-blue-950"
+                    className="flex gap-3 rounded-2xl border border-line bg-brand-soft p-4 text-sm"
                 >
                     <Megaphone
                         className="size-4 shrink-0 text-brand"
@@ -120,46 +137,44 @@ export default function AgencyDashboard({
                 </div>
             ))}
 
-            {wallet && (
-                <WalletCard
-                    available={wallet.available}
-                    reserved={wallet.reserved}
-                    currency={wallet.currency}
-                    pending={wallet.pendingDeposits}
-                />
-            )}
-
-            <div className="flex flex-wrap gap-2">
-                {quick.map(({ label, href, icon: Icon }) => (
-                    <Link
-                        key={label}
-                        href={href}
-                        className={buttonClasses('outline')}
-                    >
-                        <Icon /> {label}
-                    </Link>
-                ))}
-            </div>
-
-            {permissions.includes('flights.search') && (
-                <Card className="p-5">
-                    <FlightSearchForm />
-                </Card>
-            )}
-
             {stats.length > 0 && (
-                <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-                    {stats.map((s) => (
-                        <StatisticsCard key={s.label} stat={s} />
-                    ))}
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+                    {stats.map((s) => {
+                        const style = statStyle[s.icon] ?? statStyle.booking;
+                        const value =
+                            typeof s.value === 'number'
+                                ? s.value.toLocaleString('en-US')
+                                : formatMoney(s.value.amount, s.value.currency);
+
+                        return (
+                            <StatTile
+                                key={s.label}
+                                label={s.label}
+                                value={value}
+                                icon={style.icon}
+                                tone={style.tone}
+                            />
+                        );
+                    })}
                 </div>
             )}
 
-            <div className="grid gap-4 lg:grid-cols-2">
-                <Card className="p-5">
-                    <h2 className="mb-2 text-sm font-semibold">
-                        Recent bookings
-                    </h2>
+            {permissions.includes('flights.search') && (
+                <Panel title="Search flights" icon={Search}>
+                    <FlightSearchForm />
+                </Panel>
+            )}
+
+            <div className="grid gap-5 lg:grid-cols-12">
+                <Panel title="Quick actions" className="lg:col-span-4">
+                    <QuickActions items={quick} />
+                </Panel>
+                <Panel
+                    title="Recent bookings"
+                    icon={BookOpen}
+                    action={{ label: 'View all', href: '/bookings' }}
+                    className="lg:col-span-8"
+                >
                     {bookings.length === 0 && (
                         <EmptyState
                             title="No bookings yet"
@@ -174,7 +189,7 @@ export default function AgencyDashboard({
                                     className="flex items-center justify-between gap-3 py-2.5 text-sm hover:bg-slate-500/5"
                                 >
                                     <span>
-                                        <span className="block font-medium">
+                                        <span className="block font-semibold">
                                             {b.route}
                                         </span>
                                         <span className="text-xs text-soft">
@@ -192,9 +207,10 @@ export default function AgencyDashboard({
                             </li>
                         ))}
                     </ul>
-                </Card>
-                {wallet && <TransactionList items={transactions} />}
+                </Panel>
             </div>
+
+            {wallet && <TransactionList items={transactions} />}
         </>
     );
 }

@@ -5,11 +5,13 @@ namespace App\Http\Controllers;
 use App\Enums\BookingStatus;
 use App\Models\Agency;
 use App\Models\Announcement;
+use App\Models\ApiLog;
 use App\Models\Booking;
 use App\Models\DepositRequest;
 use App\Models\FinancialTransaction;
 use App\Models\LedgerAccount;
 use App\Models\Refund;
+use App\Models\Supplier;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Models\Wallet;
@@ -44,6 +46,7 @@ class DashboardController extends Controller
         $months = collect(range(5, 0))->map(fn ($i) => now()->startOfMonth()->subMonths($i));
         $days = collect(range(13, 0))->map(fn ($i) => now()->startOfDay()->subDays($i));
         $bookingDays = Booking::where('created_at', '>=', $days->first())->get(['created_at'])->countBy(fn ($b) => $b->created_at->toDateString());
+        $apiDays = ApiLog::where('created_at', '>=', $days->first())->get(['created_at'])->countBy(fn ($l) => $l->created_at->toDateString());
         $ticketDays = Ticket::where('issued_at', '>=', $days->first())->get(['issued_at'])->countBy(fn ($t) => $t->issued_at->toDateString());
         $byMonth = fn (Collection $items, string $column, string $sum) => $items->groupBy(fn ($i) => $i->{$column}->format('Y-m'))->map->sum($sum);
 
@@ -87,7 +90,40 @@ class DashboardController extends Controller
                 'title' => str_replace(['.', '_'], ' ', $a->action), 'meta' => ($a->user?->name ?? 'System').' · '.$a->created_at->diffForHumans(), 'subject' => $a->subject,
             ]),
             'transactions' => $this->recentTransactions(),
+            'statusBreakdown' => Booking::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status')
+                ->map(fn ($total, $status) => ['status' => (string) $status, 'count' => (int) $total])->values(),
+            'recentBookings' => Booking::with('agency:id,name')->latest('id')->limit(6)->get()->map(fn (Booking $b) => [
+                'id' => $b->id, 'reference' => $b->reference, 'pnr' => $b->pnr, 'route' => "{$b->origin} → {$b->destination}",
+                'agency' => $b->agency->name, 'total' => Ui::money($b->total_minor, $b->currency), 'status' => $b->status->value,
+                'createdAt' => $b->created_at->format('d M Y H:i'),
+            ]),
+            // Never send credentials: only these display fields.
+            'suppliers' => Supplier::orderBy('name')->get()->map(fn (Supplier $s) => [
+                'name' => $s->name, 'driver' => $s->driver, 'active' => (bool) $s->is_active, 'environment' => $s->environment,
+                'requests' => (int) $s->request_count, 'errors' => (int) $s->error_count,
+            ]),
+            'apiUsage' => [
+                'total' => ApiLog::where('created_at', '>=', now()->subDays(30))->count(),
+                'days' => $days->map(fn ($d) => ['label' => $d->format('d M'), 'value' => $apiDays[$d->toDateString()] ?? 0])->all(),
+            ],
+            'platformChecks' => $this->platformChecks(),
         ]);
+    }
+
+    /** Honest configuration checks (no invented uptime numbers). @return list<array{label: string, value: string, ok: bool}> */
+    private function platformChecks(): array
+    {
+        $production = app()->isProduction();
+        $queue = (string) config('queue.default');
+        $mail = (string) config('mail.default');
+        $demo = Supplier::where('driver', 'mock')->where('is_active', true)->exists();
+
+        return [
+            ['label' => 'Database', 'value' => 'Connected', 'ok' => true],
+            ['label' => 'Background queue', 'value' => $queue, 'ok' => ! ($production && $queue === 'sync')],
+            ['label' => 'Email delivery', 'value' => $mail, 'ok' => ! ($production && in_array($mail, ['log', 'array'], true))],
+            ['label' => 'Demo flight supplier', 'value' => $demo ? 'Active' : 'Off', 'ok' => ! ($production && $demo)],
+        ];
     }
 
     private function agency(User $user): Response

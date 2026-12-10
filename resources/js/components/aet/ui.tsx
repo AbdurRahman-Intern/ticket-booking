@@ -45,7 +45,7 @@ export function Logo({
                 <span className="leading-tight">
                     <span
                         className={cn(
-                            'block text-[15px] font-bold tracking-tight',
+                            'block font-display text-[16px] font-extrabold tracking-tight',
                             light ? 'text-white' : 'text-ink',
                         )}
                     >
@@ -83,7 +83,7 @@ const tones: Record<string, string> = {
     green: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300',
     amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
     red: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300',
-    blue: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
+    blue: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
     gray: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
 };
 const statusTone: Record<string, keyof typeof tones> = {
