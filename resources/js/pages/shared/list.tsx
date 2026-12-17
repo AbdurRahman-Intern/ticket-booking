@@ -1,15 +1,15 @@
 /** Generic list screen. The controller describes columns, rows, filters and buttons. */
-import { Head, router } from '@inertiajs/react';
-import { Search } from 'lucide-react';
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import { ActionButton, Field, Select } from '@/components/aet/form';
-import { TableCard } from '@/components/aet/table';
-import { PageHeader, Tabs, WalletCard } from '@/components/aet/ui';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import type { ActionDef, Column, FieldDef, Paginated } from '@/types';
+import { Head, router } from "@inertiajs/react";
+import { Search } from "lucide-react";
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { ActionButton, Field, Select } from "@/components/aet/form";
+import { TableCard } from "@/components/aet/table";
+import { PageHeader, Tabs, WalletCard } from "@/components/aet/ui";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import type { ActionDef, Column, FieldDef, Paginated } from "@/types";
 
 type Props = {
     title: string;
@@ -34,14 +34,20 @@ export function Filters({
 }) {
     const [data, setData] = useState<Record<string, string>>(() =>
         Object.fromEntries(
-            filters.map((f) => [f.name, String(values[f.name] ?? '')]),
+            filters.map((f) => [
+                f.name,
+                typeof values[f.name] === "string" ||
+                typeof values[f.name] === "number"
+                    ? String(values[f.name])
+                    : "",
+            ]),
         ),
     );
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
         const query = Object.fromEntries(
-            Object.entries(data).filter(([, v]) => v !== ''),
+            Object.entries(data).filter(([, v]) => v !== ""),
         );
         router.get(url ?? window.location.pathname, query, {
             preserveState: true,
@@ -60,7 +66,7 @@ export function Filters({
                         label={f.label}
                         htmlFor={`filter-${f.name}`}
                     >
-                        {f.type === 'select' ? (
+                        {f.type === "select" ? (
                             <Select
                                 id={`filter-${f.name}`}
                                 options={f.options ?? []}
@@ -76,7 +82,7 @@ export function Filters({
                         ) : (
                             <Input
                                 id={`filter-${f.name}`}
-                                type={f.type === 'date' ? 'date' : 'search'}
+                                type={f.type === "date" ? "date" : "search"}
                                 value={data[f.name]}
                                 onChange={(e) =>
                                     setData({

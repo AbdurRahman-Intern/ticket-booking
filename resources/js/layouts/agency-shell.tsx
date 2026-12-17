@@ -3,7 +3,7 @@
  * a calm top bar, a few clear destinations and plenty of space, so partners feel looked after.
  * Permissions are only used to hide links; Laravel enforces every one of them.
  */
-import { Link, router, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
     BadgeCheck,
     Bell,
