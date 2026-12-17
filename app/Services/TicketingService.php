@@ -35,7 +35,7 @@ class TicketingService
         return match ($result->status) {
             BookingResult::TICKETED => $this->confirm($booking, $result),
             BookingResult::FAILED => $this->fail($booking, $result->message ?? 'Ticket issuance failed.'),
-            default => $this->uncertain($booking, $result->message),
+            default => $this->uncertain($booking, $result->message, $result),
         };
     }
 
@@ -48,7 +48,7 @@ class TicketingService
         }
 
         $this->claim($booking, BookingStatus::Reserved, BookingStatus::Ticketing);
-        $result = $this->call(fn () => $provider->cancelReservation((string) $booking->pnr));
+        $result = $this->call(fn () => $provider->cancelReservation((string) $booking->pnr, $booking->supplier_reference));
 
         if ($result->status === BookingResult::CANCELLED) {
             return $this->fail($booking, 'Cancelled by the agency.', BookingStatus::Cancelled);
@@ -73,7 +73,7 @@ class TicketingService
             throw new BusinessException('Check this booking directly with the supplier.');
         }
 
-        $result = $this->call(fn () => $provider->bookingStatus($this->requestFor($booking), $booking->pnr));
+        $result = $this->call(fn () => $provider->bookingStatus($this->requestFor($booking), $booking->pnr, $booking->supplier_reference));
         AuditLogger::log('booking.reconciled', $booking->reference, ['result' => $result->status], $booking->agency_id);
 
         return match ($result->status) {
@@ -88,7 +88,7 @@ class TicketingService
     public function confirm(Booking $booking, BookingResult $result): Booking
     {
         if (count($result->ticketNumbers) !== $booking->passengers()->count()) {
-            return $this->uncertain($booking, 'The supplier returned an incomplete ticket list.');
+            return $this->uncertain($booking, 'The supplier returned an incomplete ticket list.', $result);
         }
 
         DB::transaction(function () use ($booking, $result) {
@@ -110,7 +110,7 @@ class TicketingService
                 ]);
             }
 
-            $locked->update(['status' => BookingStatus::Ticketed, 'pnr' => $result->pnr ?? $locked->pnr, 'ticketed_at' => now(), 'failure_reason' => null]);
+            $locked->update(['status' => BookingStatus::Ticketed, 'pnr' => $result->pnr ?? $locked->pnr, 'supplier_reference' => $result->supplierReference ?? $locked->supplier_reference, 'ticketed_at' => now(), 'failure_reason' => null]);
         });
 
         AuditLogger::log('booking.ticketed', $booking->reference, agencyId: $booking->agency_id);
@@ -140,9 +140,15 @@ class TicketingService
     }
 
     /** Unknown outcome: keep funds held and do NOT retry. */
-    public function uncertain(Booking $booking, ?string $reason): Booking
+    public function uncertain(Booking $booking, ?string $reason, ?BookingResult $result = null): Booking
     {
-        $booking->update(['status' => BookingStatus::Reconciliation, 'failure_reason' => $reason]);
+        // If the supplier already gave us an id (e.g. a Duffel order), keep it for reconciliation and refunds.
+        $booking->update(array_filter([
+            'status' => BookingStatus::Reconciliation,
+            'failure_reason' => $reason,
+            'supplier_reference' => $result?->supplierReference,
+            'pnr' => $result?->pnr,
+        ], fn ($value) => $value !== null));
         AuditLogger::log('booking.reconciliation_required', $booking->reference, agencyId: $booking->agency_id);
         $this->notifier->admins('Booking needs reconciliation', "{$booking->reference}: supplier result is unknown.", "/bookings/{$booking->id}");
 

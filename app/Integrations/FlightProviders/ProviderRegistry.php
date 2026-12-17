@@ -4,6 +4,7 @@ namespace App\Integrations\FlightProviders;
 
 use App\Contracts\FlightProviderInterface;
 use App\Exceptions\BusinessException;
+use App\Integrations\FlightProviders\Duffel\DuffelProvider;
 use App\Integrations\FlightProviders\Mock\MockFlightProvider;
 use App\Models\Supplier;
 
@@ -16,7 +17,7 @@ class ProviderRegistry
     /** @var array<string, class-string<FlightProviderInterface>> */
     public const DRIVERS = [
         'mock' => MockFlightProvider::class,
-        // 'duffel' => Duffel\DuffelProvider::class,
+        'duffel' => DuffelProvider::class,
     ];
 
     /** Providers of all active suppliers, keyed by supplier code. @return array<string, FlightProviderInterface> */

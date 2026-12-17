@@ -93,15 +93,15 @@ export default function ChartCard({
                             {area ? (
                                 <Area
                                     dataKey="value"
-                                    stroke="#d91d2e"
-                                    fill="#d91d2e"
+                                    stroke="#2563eb"
+                                    fill="#2563eb"
                                     fillOpacity={0.12}
                                     strokeWidth={2}
                                 />
                             ) : (
                                 <Bar
                                     dataKey="value"
-                                    fill="#d91d2e"
+                                    fill="#2563eb"
                                     radius={[4, 4, 0, 0]}
                                     maxBarSize={36}
                                 />
@@ -161,14 +161,14 @@ export function TrendChart({
                     <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
                     <Bar
                         dataKey="Bookings"
-                        fill="#d91d2e"
+                        fill="#2563eb"
                         fillOpacity={0.25}
                         radius={[4, 4, 0, 0]}
                         maxBarSize={28}
                     />
                     <Line
                         dataKey="Tickets issued"
-                        stroke="#d91d2e"
+                        stroke="#2563eb"
                         strokeWidth={2}
                         dot={{ r: 2.5 }}
                     />

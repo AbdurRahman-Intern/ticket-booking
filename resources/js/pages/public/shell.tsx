@@ -78,7 +78,7 @@ export default function PublicShell({
                 )}
             >
                 <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4 sm:px-6">
-                    <Link href="/" aria-label="AET Tickets home">
+                    <Link href="/" aria-label="ATAFlights home">
                         <Logo />
                     </Link>
                     <nav
@@ -140,15 +140,15 @@ export default function PublicShell({
             <footer className="relative bg-[#08142a] text-sm text-slate-300">
                 <div
                     aria-hidden
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7a0d18] via-brand to-[#ff7a59]"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0b1f3a] via-brand to-[#60a5fa]"
                 />
                 <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
                     <div className="space-y-4">
                         <Logo light />
                         <p className="max-w-xs text-slate-400">
                             A B2B flight booking platform for professional
-                            travel agencies, operated by Afghan Etimad Travel
-                            Agency.
+                            travel agencies, operated by Afghan Travel Agency
+                            (ATA).
                         </p>
                         <div className="flex gap-2">
                             {social.map(({ url, icon: Icon, label }) =>
@@ -230,8 +230,8 @@ export default function PublicShell({
                 <div className="border-t border-white/10">
                     <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:px-6">
                         <span>
-                            © {new Date().getFullYear()} AET Tickets, Afghan
-                            Etimad Travel Agency.
+                            © {new Date().getFullYear()} ATAFlights, Afghan
+                            Travel Agency.
                         </span>
                         <span className="flex gap-5">
                             <Link href="/privacy" className="hover:text-white">

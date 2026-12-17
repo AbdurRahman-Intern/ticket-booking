@@ -20,7 +20,7 @@ class Setting extends Model
     public const DEFAULTS = [
         'hero_title' => 'Your Gateway to Smarter Flight Booking',
         'hero_text' => 'Connect with multiple airlines, compare flight options, and experience a faster, smarter, and more reliable travel booking platform.',
-        'about_text' => 'AET Tickets, by Afghan Etimad Travel Agency, is a B2B booking platform built for professional travel agencies.',
+        'about_text' => 'ATAFlights, by Afghan Travel Agency, is a B2B booking platform built for professional travel agencies.',
         'contact_email' => 'info@example.com',
         'contact_phone' => '+93 000 000 000',
         'contact_address' => 'Kabul, Afghanistan',

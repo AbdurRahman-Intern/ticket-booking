@@ -43,6 +43,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Logo, ThemeToggle } from '@/components/aet/ui';
+import AgencyShell from '@/layouts/agency-shell';
 import { cn } from '@/lib/utils';
 
 type Item = {
@@ -174,7 +175,7 @@ const agencyNav: Group[] = [
     },
 ];
 
-export default function AppLayout({ children }: { children: ReactNode }) {
+function AdminShell({ children }: { children: ReactNode }) {
     const { url, props } = usePage();
     const { auth, unreadNotifications } = props;
     const [collapsed, setCollapsed] = useState(false);
@@ -232,7 +233,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     };
 
     const isDashboard = url.split('?')[0] === '/dashboard';
-    const title = isDashboard ? 'Dashboard' : (current?.label ?? 'AET Tickets');
+    const title = isDashboard ? 'Dashboard' : (current?.label ?? 'ATAFlights');
     const subtitle = isDashboard
         ? auth.isSuperAdmin
             ? 'Platform overview, bookings, revenue and system status'
@@ -355,7 +356,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             </nav>
             {!small && (
                 <div className="p-3">
-                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#1b2a4a] via-[#7a2a4a] to-[#e8603c] p-4 text-white">
+                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0b1f3a] via-[#123a7a] to-[#2563eb] p-4 text-white">
                         <Plane
                             aria-hidden
                             className="absolute top-3 -right-3 size-24 -rotate-12 text-white/25"
@@ -557,5 +558,16 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 </main>
             </div>
         </div>
+    );
+}
+
+/** Platform staff get the full back-office panel; agencies get a calmer, simpler experience. */
+export default function AppLayout({ children }: { children: ReactNode }) {
+    const { auth } = usePage().props;
+
+    return auth.isSuperAdmin ? (
+        <AdminShell>{children}</AdminShell>
+    ) : (
+        <AgencyShell>{children}</AgencyShell>
     );
 }

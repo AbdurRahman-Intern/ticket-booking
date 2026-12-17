@@ -157,7 +157,7 @@ class AccountController extends Controller
                 Ui::field('phone', 'Phone', 'text', ['required' => true, 'default' => $user->agency?->phone]),
                 Ui::field('message', 'How can we help?', 'textarea', ['required' => true]),
             ])],
-            'sections' => [['title' => 'Contact AET Tickets', 'items' => [
+            'sections' => [['title' => 'Contact ATAFlights', 'items' => [
                 ['label' => 'Email', 'value' => $content['contact_email']],
                 ['label' => 'Phone', 'value' => $content['contact_phone']],
                 ['label' => 'Office', 'value' => $content['contact_address']],

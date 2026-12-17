@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export const tones = {
-    red: 'bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400',
+    brand: 'bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400',
     blue: 'bg-sky-100 text-sky-600 dark:bg-sky-950 dark:text-sky-400',
     amber: 'bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400',
     violet: 'bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-400',
@@ -19,7 +19,7 @@ export const tones = {
 };
 export type Tone = keyof typeof tones;
 const lineColor: Record<Tone, string> = {
-    red: '#d91d2e',
+    brand: '#2563eb',
     blue: '#0ea5e9',
     amber: '#f97316',
     violet: '#8b5cf6',
@@ -36,7 +36,7 @@ export function trendOf(values: number[]): number | null {
 
 export function Sparkline({
     values,
-    tone = 'red',
+    tone = 'brand',
     className,
 }: {
     values: number[];
@@ -79,7 +79,7 @@ export function StatTile({
     label,
     value,
     icon: Icon,
-    tone = 'red',
+    tone = 'brand',
     series,
     hint,
     href,
@@ -166,7 +166,7 @@ export function HeroBanner({
     text: string;
 }) {
     return (
-        <section className="relative isolate flex min-h-52 items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#7a0d18] via-[#b0121f] to-[#e8434f] p-6 text-white sm:p-8">
+        <section className="relative isolate flex min-h-52 items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b1f3a] via-[#123a7a] to-[#2563eb] p-6 text-white sm:p-8">
             <svg
                 aria-hidden
                 className="absolute inset-0 -z-10 size-full"
@@ -179,7 +179,7 @@ export function HeroBanner({
                         <stop offset="0" stopColor="#fff" stopOpacity="0" />
                         <stop
                             offset="1"
-                            stopColor="#ffb199"
+                            stopColor="#93c5fd"
                             stopOpacity="0.45"
                         />
                     </linearGradient>
@@ -189,17 +189,17 @@ export function HeroBanner({
                     cx="610"
                     cy="120"
                     r="64"
-                    fill="#ffd2a8"
+                    fill="#bfdbfe"
                     opacity="0.28"
                 />
                 <path
                     d="M250 260 L420 120 L480 170 L560 80 L690 190 L740 150 L800 200 V260Z"
-                    fill="#4a0a12"
+                    fill="#0b1f3a"
                     opacity="0.55"
                 />
                 <path
                     d="M330 260 L500 150 L560 200 L650 130 L800 230 V260Z"
-                    fill="#2a0409"
+                    fill="#06142a"
                     opacity="0.6"
                 />
             </svg>
@@ -209,11 +209,11 @@ export function HeroBanner({
                 strokeWidth={1.2}
             />
             <div className="relative max-w-md space-y-2">
-                <p className="text-sm font-medium text-red-100">{eyebrow}</p>
+                <p className="text-sm font-medium text-blue-100">{eyebrow}</p>
                 <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
                     {title}
                 </h2>
-                <p className="text-sm text-red-50/90">{text}</p>
+                <p className="text-sm text-blue-50/90">{text}</p>
             </div>
         </section>
     );

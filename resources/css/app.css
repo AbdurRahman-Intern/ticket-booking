@@ -1,4 +1,4 @@
-/* AET Tickets design system. Change brand colours HERE and the whole app follows. */
+/* ATAFlights design system. Change brand colours HERE and the whole app follows. */
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/manrope';
@@ -14,10 +14,10 @@
         sans-serif;
 
     --color-navy: #0b1f3a;
-    --color-brand: #d91d2e;
-    --color-brand-dark: #b0121f;
+    --color-brand: #2563eb;
+    --color-brand-dark: #1d4ed8;
     --color-brand-soft: var(--brand-soft);
-    --color-sky-brand: #0ea5e9;
+    --color-sky-brand: #60a5fa;
     --color-success: #16a34a;
     --color-warning: #f59e0b;
     --color-danger: #dc2626;
@@ -36,14 +36,14 @@
     --color-muted-foreground: var(--soft);
     --color-card: var(--surface);
     --color-border: var(--line);
-    --color-ring: #d91d2e;
+    --color-ring: #2563eb;
     --color-primary: var(--ink);
     --color-destructive: #dc2626;
 }
 
 :root {
-    --page: #f4f6fb;
-    --brand-soft: #fdecee;
+    --page: #f8fafc;
+    --brand-soft: #eff6ff;
     --side: #ffffff;
     --surface: #ffffff;
     --ink: #0f172a;
@@ -54,7 +54,7 @@
 
 .dark {
     --page: #07111f;
-    --brand-soft: #3a1118;
+    --brand-soft: #112a52;
     --side: #0a1626;
     --surface: #0d1b2e;
     --ink: #e8eef7;

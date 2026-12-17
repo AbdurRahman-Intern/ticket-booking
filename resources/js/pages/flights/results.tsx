@@ -28,7 +28,7 @@ type Props = {
 const stopsOf = (o: Offer) => Math.max(...o.slices.map((s) => s.stops));
 const minutesOf = (o: Offer) =>
     o.slices.reduce((sum, s) => sum + s.durationMinutes, 0);
-const kilos = (o: Offer) => parseInt(o.baggage, 10) || 0;
+const kilos = (o: Offer) => Number(/(\d+)\s*kg/i.exec(o.baggage)?.[1] ?? 0);
 const hourBand = (value: string) => {
     const hour = Number(value.slice(11, 13));
 

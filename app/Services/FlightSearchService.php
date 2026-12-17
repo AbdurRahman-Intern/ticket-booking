@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\DTOs\FlightOffer;
 use App\DTOs\FlightSearchRequest;
+use App\Exceptions\ProviderRejectedException;
 use App\Integrations\FlightProviders\ProviderRegistry;
 use Illuminate\Support\Facades\Cache;
 use Throwable;
@@ -27,6 +28,9 @@ class FlightSearchService
 
         try {
             $offers = $provider->search($request);
+        } catch (ProviderRejectedException $exception) {
+            // A readable explanation written by the adapter (never raw supplier data).
+            return ['offers' => [], 'error' => $exception->getMessage()];
         } catch (Throwable $exception) {
             report($exception);
 

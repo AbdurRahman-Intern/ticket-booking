@@ -22,7 +22,7 @@ class SystemNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)->subject($this->title)->line($this->message)->action('Open AET Tickets', url($this->path));
+        return (new MailMessage)->subject($this->title)->line($this->message)->action('Open ATAFlights', url($this->path));
     }
 
     /** @return array<string, string> */

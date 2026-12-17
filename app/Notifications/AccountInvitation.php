@@ -24,9 +24,9 @@ class AccountInvitation extends Notification
         $url = route('password.reset', ['token' => $this->token, 'email' => $notifiable->email]);
 
         return (new MailMessage)
-            ->subject('Your AET Tickets account')
+            ->subject('Your ATAFlights account')
             ->greeting("Hello {$notifiable->name},")
-            ->line('An account has been created for you on AET Tickets.')
+            ->line('An account has been created for you on ATAFlights.')
             ->action('Set your password', $url)
             ->line('The link expires soon. If it does, use "Forgot your password?" on the login page.');
     }

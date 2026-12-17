@@ -74,7 +74,7 @@ class RefundService
         // The claim bypassed the model, so reload it or later updates would be skipped.
         $refund->refresh();
 
-        $result = $this->ticketing->call(fn () => $provider->requestRefund((string) $booking->pnr));
+        $result = $this->ticketing->call(fn () => $provider->requestRefund((string) $booking->pnr, $booking->supplier_reference));
 
         if ($result->status === BookingResult::FAILED) {
             $refund->update(['status' => 'requested', 'review_note' => $result->message]);

@@ -24,7 +24,7 @@ class AgencyService
         // All or nothing: no agency without a wallet and an administrator.
         [$agency, $admin] = DB::transaction(function () use ($data) {
             $agency = Agency::create([
-                'code' => 'AET-'.Reference::code(),
+                'code' => 'ATA-'.Reference::code(),
                 'name' => $data['name'],
                 'logo_path' => $data['logo_path'] ?? null,
                 'contact_name' => $data['contact_name'],

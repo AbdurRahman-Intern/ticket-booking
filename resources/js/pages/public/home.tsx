@@ -395,7 +395,7 @@ export default function Home({
 
             <section
                 id="home"
-                className="relative isolate overflow-hidden bg-gradient-to-br from-[#06122a] via-[#2a0f2f] to-[#8f1226] text-white"
+                className="relative isolate overflow-hidden bg-gradient-to-br from-[#06122a] via-[#0b1f3a] to-[#1d4ed8] text-white"
             >
                 {/* Inline artwork: sun, layered mountains and a flight path. No image download. */}
                 <svg
@@ -409,12 +409,12 @@ export default function Home({
                         <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
                             <stop
                                 offset="0"
-                                stopColor="#ffb27a"
+                                stopColor="#bfdbfe"
                                 stopOpacity="0.9"
                             />
                             <stop
                                 offset="1"
-                                stopColor="#ff5a4f"
+                                stopColor="#2563eb"
                                 stopOpacity="0"
                             />
                         </radialGradient>
@@ -437,17 +437,17 @@ export default function Home({
                     <circle cx="1090" cy="330" r="260" fill="url(#sun)" />
                     <path
                         d="M0 620V470L180 380l140 90 200-150 190 170 150-110 220 160 170-130 190 120V620Z"
-                        fill="#12061f"
+                        fill="#081a33"
                         opacity="0.55"
                     />
                     <path
                         d="M0 620V540l220-90 180 70 240-120 230 150 190-90 380 110V620Z"
-                        fill="#0a0414"
+                        fill="#050f20"
                         opacity="0.75"
                     />
                     <path
                         d="M-20 470C320 440 760 330 1180 90"
-                        stroke="#ff8a70"
+                        stroke="#93c5fd"
                         strokeWidth="2"
                         strokeDasharray="4 12"
                         strokeLinecap="round"
@@ -462,7 +462,7 @@ export default function Home({
 
                 <div className="mx-auto max-w-7xl px-4 pt-20 pb-44 sm:px-6 sm:pt-28">
                     <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide backdrop-blur">
-                        <span className="size-1.5 rounded-full bg-[#ff8a70]" />{' '}
+                        <span className="size-1.5 rounded-full bg-[#60a5fa]" />{' '}
                         B2B flight booking for travel agencies
                     </p>
                     <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
@@ -587,7 +587,7 @@ export default function Home({
                 <Heading
                     center
                     eyebrow="About us"
-                    title="Why choose AET Tickets?"
+                    title="Why choose ATAFlights?"
                     text={content.about_text}
                 />
                 <FeatureCards items={reasons} />
@@ -618,7 +618,7 @@ export default function Home({
                                         className="h-16 object-contain"
                                     />
                                 ) : (
-                                    <span className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-[#0b1f3a] to-[#b0121f] font-display text-xl font-extrabold text-white">
+                                    <span className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] font-display text-xl font-extrabold text-white">
                                         {p.name
                                             .split(' ')
                                             .map((w) => w[0])
@@ -656,7 +656,7 @@ export default function Home({
             </Section>
 
             <section className="px-4 sm:px-6">
-                <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#7a0d18] via-brand to-[#ff6a4d] px-8 py-14 text-center text-white sm:px-16">
+                <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0b1f3a] via-brand to-[#60a5fa] px-8 py-14 text-center text-white sm:px-16">
                     <Plane
                         aria-hidden
                         className="absolute -right-6 -bottom-8 size-56 -rotate-12 text-white/15"

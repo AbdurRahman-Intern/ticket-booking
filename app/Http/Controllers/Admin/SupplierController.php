@@ -28,7 +28,7 @@ class SupplierController extends CrudController
 
     protected function description(): string
     {
-        return 'Only the demonstration driver is installed. Real suppliers need an agreement and an adapter class.';
+        return 'Installed drivers: the demonstration provider and Duffel. For Duffel, paste the access token into "Client secret" (a duffel_test_ token keeps every ticket marked as demo).';
     }
 
     protected function path(): string
@@ -75,6 +75,7 @@ class SupplierController extends CrudController
             Ui::field('client_id', 'Client ID / key', 'password', ['help' => 'Blank keeps the stored value.']),
             Ui::field('client_secret', 'Client secret', 'password'),
             Ui::field('webhook_secret', 'Webhook signing secret', 'password'),
+            Ui::field('payment_type', 'Duffel payment type', 'select', ['default' => $r?->credentials['payment_type'] ?? 'balance', 'options' => Ui::choices('balance', 'arc_bsp_cash'), 'help' => 'Only used by the Duffel driver.']),
             Ui::field('is_active', 'Active', 'checkbox', ['default' => $r?->is_active ?? false]),
         ];
     }
@@ -91,13 +92,14 @@ class SupplierController extends CrudController
             'client_id' => ['nullable', 'string', 'max:500'],
             'client_secret' => ['nullable', 'string', 'max:500'],
             'webhook_secret' => ['nullable', 'string', 'max:500'],
+            'payment_type' => ['nullable', 'in:balance,arc_bsp_cash'],
             'is_active' => ['boolean'],
         ];
     }
 
     protected function prepare(array $data, Request $request, ?Model $record): array
     {
-        $secrets = ['client_id', 'client_secret', 'webhook_secret'];
+        $secrets = ['client_id', 'client_secret', 'webhook_secret', 'payment_type'];
         $new = array_filter(array_intersect_key($data, array_flip($secrets)));
         $data = array_diff_key($data, array_flip($secrets));
 

@@ -35,7 +35,7 @@ abstract class TestCase extends BaseTestCase
     protected function makeAgency(int $balance = 0, string $name = 'Test Agency'): Agency
     {
         $agency = Agency::create([
-            'code' => 'AET-'.Str::upper(Str::random(6)), 'name' => $name, 'contact_name' => 'Contact', 'email' => 'a@example.com',
+            'code' => 'ATA-'.Str::upper(Str::random(6)), 'name' => $name, 'contact_name' => 'Contact', 'email' => 'a@example.com',
             'phone' => '1', 'country' => 'Afghanistan', 'city' => 'Kabul', 'status' => 'active',
         ]);
         $agency->wallet()->create(['currency' => 'USD', 'available_minor' => 0, 'reserved_minor' => 0]);

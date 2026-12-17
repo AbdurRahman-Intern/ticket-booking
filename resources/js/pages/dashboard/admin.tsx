@@ -69,7 +69,7 @@ type Props = {
 };
 
 const statusColor: Record<string, string> = {
-    ticketed: '#d91d2e',
+    ticketed: '#2563eb',
     pending: '#f59e0b',
     reserved: '#0ea5e9',
     ticketing: '#f97316',
@@ -130,7 +130,7 @@ export default function AdminDashboard({
         {
             stat: money[0],
             icon: TrendingUp,
-            tone: 'red' as const,
+            tone: 'brand' as const,
             series: series(salesChart),
         },
         {
@@ -189,7 +189,7 @@ export default function AdminDashboard({
                     label="Total bookings"
                     value={count('Total bookings').toLocaleString('en-US')}
                     icon={BookOpen}
-                    tone="red"
+                    tone="brand"
                     series={series(bookingsChart)}
                 />
                 <StatTile

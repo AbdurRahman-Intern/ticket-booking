@@ -29,13 +29,11 @@ export default function AuthLayout({
                         One workspace for your agency's flights and funds.
                     </p>
                     <p className="text-sky-200">
-                        Accounts are created by AET Tickets or by your agency
+                        Accounts are created by ATAFlights or by your agency
                         administrator.
                     </p>
                 </div>
-                <p className="text-xs text-slate-400">
-                    Afghan Etimad Travel Agency
-                </p>
+                <p className="text-xs text-slate-400">Afghan Travel Agency</p>
             </div>
             <div className="relative flex items-center justify-center bg-surface p-6">
                 <ThemeToggle className="absolute top-4 right-4" />

@@ -37,12 +37,13 @@ interface FlightProviderInterface
 
     public function issueTicket(BookingRequest $request, string $pnr): BookingResult;
 
-    public function cancelReservation(string $pnr): BookingResult;
+    /** $supplierReference is the supplier's own id saved on the booking (e.g. an order id), when the adapter needs one. */
+    public function cancelReservation(string $pnr, ?string $supplierReference = null): BookingResult;
 
-    public function requestRefund(string $pnr): BookingResult;
+    public function requestRefund(string $pnr, ?string $supplierReference = null): BookingResult;
 
     /** Used for reconciliation: what really happened at the supplier? */
-    public function bookingStatus(BookingRequest $request, ?string $pnr): BookingResult;
+    public function bookingStatus(BookingRequest $request, ?string $pnr, ?string $supplierReference = null): BookingResult;
 
     /** A real round-trip to the supplier. Throws when the connection fails. */
     public function testConnection(): void;

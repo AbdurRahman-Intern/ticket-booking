@@ -49,7 +49,7 @@ export function Logo({
                             light ? 'text-white' : 'text-ink',
                         )}
                     >
-                        AET Tickets
+                        ATAFlights
                     </span>
                     <span
                         className={cn(
@@ -57,7 +57,7 @@ export function Logo({
                             light ? 'text-sky-200' : 'text-soft',
                         )}
                     >
-                        Afghan Etimad Travel Agency
+                        Afghan Travel Agency
                     </span>
                 </span>
             )}

@@ -26,7 +26,7 @@ class AgencyController extends Controller
             'title' => 'Travel Agencies',
             'actions' => [Ui::action('Register agency', '/admin/agencies', 'post', 'default', fields: [
                 ...$this->fields(),
-                Ui::field('currency', 'Wallet currency', 'select', ['required' => true, 'default' => 'USD', 'options' => Ui::options(['USD' => 'USD', 'AFN' => 'AFN'])]),
+                Ui::field('currency', 'Wallet currency', 'select', ['required' => true, 'default' => 'USD', 'options' => Ui::options(['USD' => 'USD', 'AFN' => 'AFN', 'AUD' => 'AUD'])]),
                 Ui::field('service_fee', 'Booking service fee (optional)', 'text', ['help' => 'Leave blank to use the global fee rules.']),
                 Ui::field('admin_name', 'Administrator name', 'text', ['required' => true]),
                 Ui::field('admin_email', 'Administrator email', 'email', ['required' => true]),
@@ -55,7 +55,7 @@ class AgencyController extends Controller
 
         $data = $request->validate([
             ...$this->rules(),
-            'currency' => ['required', 'in:USD,AFN'],
+            'currency' => ['required', 'in:USD,AFN,AUD'],
             'service_fee' => ['nullable', 'regex:/^\d{1,6}(\.\d{1,2})?$/'],
             'admin_name' => ['required', 'string', 'max:100'],
             'admin_email' => ['required', 'email', 'unique:users,email'],

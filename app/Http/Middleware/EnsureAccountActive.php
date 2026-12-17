@@ -19,7 +19,7 @@ class EnsureAccountActive
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->with('status', 'This account is not active. Contact AET Tickets.');
+            return redirect()->route('login')->with('status', 'This account is not active. Contact ATAFlights.');
         }
 
         return $next($request);

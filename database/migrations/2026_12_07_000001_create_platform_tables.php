@@ -11,7 +11,7 @@ return new class extends Migration
     {
         Schema::create('agencies', function (Blueprint $table) {
             $table->id();
-            $table->string('code', 20)->unique();          // e.g. AET-7QK4MD
+            $table->string('code', 20)->unique();          // e.g. ATA-7QK4MD
             $table->string('name');
             $table->string('logo_path')->nullable();
             $table->string('contact_name');

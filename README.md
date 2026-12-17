@@ -1,6 +1,6 @@
-# AET Tickets
+# ATAFlights
 
-B2B flight booking platform for Afghan Etimad Travel Agency and its partner agencies.
+B2B flight booking platform for Afghan Travel Agency and its partner agencies.
 Laravel 13, React + TypeScript, Inertia 3, Tailwind 4, Fortify, Spatie Permission.
 
 ## Status: read this first
@@ -145,3 +145,7 @@ See `app/Integrations/FlightProviders/README.md`.
 - Exchange rates (AFN wallets see demo fares in AFN); owner dashboard totals are USD only
 - Operating expenses in the profit and loss report
 - Dari and Pashto (English only, as requested)
+
+## Duffel (real airline fares)
+
+A Duffel adapter is included and **untested against Duffel**. It is installed but inactive, with no credentials. See `app/Integrations/FlightProviders/README.md` for how to connect a Duffel test token and the sandbox checklist.

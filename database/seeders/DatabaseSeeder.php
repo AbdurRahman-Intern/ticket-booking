@@ -41,8 +41,8 @@ class DatabaseSeeder extends Seeder
 
         $this->account('Platform Owner', 'owner@aet.test', null, Role::SuperAdmin, $password);
 
-        $kabul = $this->agency('Demo Kabul Travel', 'Kabul', 'AET-DEMO01');
-        $herat = $this->agency('Demo Herat Voyages', 'Herat', 'AET-DEMO02');
+        $kabul = $this->agency('Demo Kabul Travel', 'Kabul', 'ATA-DEMO01');
+        $herat = $this->agency('Demo Herat Voyages', 'Herat', 'ATA-DEMO02');
 
         $admin = $this->account('Kabul Admin', 'admin@kabul.test', $kabul->id, Role::AgencyAdmin, $password);
         $admin->syncPermissions(array_column(Permission::cases(), 'value'));
@@ -55,7 +55,7 @@ class DatabaseSeeder extends Seeder
         app(WalletService::class)->deposit($kabul, 500_000, 'seed:kabul', 'Demo opening deposit');
         app(WalletService::class)->deposit($herat, 150_000, 'seed:herat', 'Demo opening deposit');
 
-        Announcement::create(['title' => 'Welcome to AET Tickets', 'body' => 'All flights currently shown are demonstration data.']);
+        Announcement::create(['title' => 'Welcome to ATAFlights', 'body' => 'All flights currently shown are demonstration data.']);
 
         $this->command?->info("Demo accounts: owner@aet.test, admin@kabul.test, staff@kabul.test, admin@herat.test");
         $this->command?->info("Demo password: {$password}");
@@ -64,6 +64,8 @@ class DatabaseSeeder extends Seeder
     private function referenceData(): void
     {
         Supplier::firstOrCreate(['code' => 'mock'], ['name' => 'Demonstration Provider', 'driver' => 'mock', 'is_active' => true]);
+        // Duffel is installed but OFF and has no credentials: an owner adds their own test token in the admin area.
+        Supplier::firstOrCreate(['code' => 'duffel'], ['name' => 'Duffel', 'driver' => 'duffel', 'base_url' => 'https://api.duffel.com', 'auth_method' => 'api_key', 'environment' => 'sandbox', 'is_active' => false]);
 
         $airports = [
             ['KBL', 'Kabul International', 'Kabul', 'Afghanistan'], ['KDH', 'Ahmad Shah Baba International', 'Kandahar', 'Afghanistan'],
@@ -78,6 +80,8 @@ class DatabaseSeeder extends Seeder
         foreach ($airports as [$code, $name, $city, $country]) {
             Airport::firstOrCreate(['iata_code' => $code], compact('name', 'city', 'country'));
         }
+
+        $this->call(DuffelTestAirportsSeeder::class);
 
         foreach (['X1' => 'Demo Silk Air', 'X2' => 'Demo Pamir Airways', 'X3' => 'Demo Caspian Wings', 'X4' => 'Demo Gulf Connect'] as $code => $name) {
             Airline::firstOrCreate(['iata_code' => $code], ['name' => $name]);

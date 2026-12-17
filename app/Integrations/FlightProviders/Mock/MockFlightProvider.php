@@ -166,18 +166,18 @@ class MockFlightProvider implements FlightProviderInterface
         return $this->ticketed($request, $pnr);
     }
 
-    public function bookingStatus(BookingRequest $request, ?string $pnr): BookingResult
+    public function bookingStatus(BookingRequest $request, ?string $pnr, ?string $supplierReference = null): BookingResult
     {
         // In this simulation a timed-out ticket request had in fact succeeded.
         return $this->ticketed($request, $pnr ?? $this->pnr($request));
     }
 
-    public function cancelReservation(string $pnr): BookingResult
+    public function cancelReservation(string $pnr, ?string $supplierReference = null): BookingResult
     {
         return new BookingResult(BookingResult::CANCELLED, $pnr);
     }
 
-    public function requestRefund(string $pnr): BookingResult
+    public function requestRefund(string $pnr, ?string $supplierReference = null): BookingResult
     {
         return new BookingResult(BookingResult::CANCELLED, $pnr);
     }

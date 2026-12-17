@@ -65,7 +65,7 @@ class FeeRuleController extends CrudController
             Ui::field('supplier_code', 'Supplier (supplier scope)', 'select', ['default' => $r?->supplier_code, 'options' => Ui::options(Supplier::pluck('name', 'code')->all())]),
             Ui::field('type', 'Type', 'select', ['required' => true, 'default' => $r?->type ?? 'fixed', 'options' => Ui::choices('fixed', 'percentage')]),
             Ui::field('amount', 'Amount or percent', 'text', ['required' => true, 'default' => $r ? str_replace(',', '', Money::format((int) $r->value)) : null]),
-            Ui::field('currency', 'Currency (fixed fees)', 'select', ['required' => true, 'default' => $r?->currency ?? 'USD', 'options' => Ui::options(['USD' => 'USD', 'AFN' => 'AFN'])]),
+            Ui::field('currency', 'Currency (fixed fees)', 'select', ['required' => true, 'default' => $r?->currency ?? 'USD', 'options' => Ui::options(['USD' => 'USD', 'AFN' => 'AFN', 'AUD' => 'AUD'])]),
             Ui::field('per_passenger', 'Charge per passenger', 'checkbox', ['default' => $r?->per_passenger ?? false]),
             Ui::field('is_active', 'Active', 'checkbox', ['default' => $r?->is_active ?? true]),
         ];
@@ -82,7 +82,7 @@ class FeeRuleController extends CrudController
             'supplier_code' => ['nullable', 'required_if:scope,supplier', 'exists:suppliers,code'],
             'type' => ['required', 'in:fixed,percentage'],
             'amount' => ['required', 'regex:/^\d{1,6}(\.\d{1,2})?$/'],
-            'currency' => ['required', 'in:USD,AFN'],
+            'currency' => ['required', 'in:USD,AFN,AUD'],
             'per_passenger' => ['boolean'],
             'is_active' => ['boolean'],
         ];
