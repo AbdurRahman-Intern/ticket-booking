@@ -1,13 +1,13 @@
-import { Head } from "@inertiajs/react";
-import { Download, Printer } from "lucide-react";
-import ChartCard from "@/components/aet/charts";
-import { DataTable } from "@/components/aet/table";
-import { PageHeader } from "@/components/aet/ui";
-import { Button, buttonClasses } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { humanize } from "@/lib/format";
-import { Filters } from "@/pages/shared/list";
-import type { CellValue, Column, FieldDef } from "@/types";
+import { Head } from '@inertiajs/react';
+import { Download, Printer } from 'lucide-react';
+import ChartCard from '@/components/aet/charts';
+import { DataTable } from '@/components/aet/table';
+import { PageHeader } from '@/components/aet/ui';
+import { Button, buttonClasses } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { humanize } from '@/lib/format';
+import { Filters } from '@/pages/shared/list';
+import type { CellValue, Column, FieldDef } from '@/types';
 
 type Props = {
     columns: Column[];
@@ -26,8 +26,8 @@ export default function Reports({
 }: Props) {
     const title = `${humanize(String(values.type))} report`;
     // Chart the first money column of grouped reports.
-    const money = columns.find((c) => c.type === "money");
-    const grouped = ["sales", "agencies", "airlines", "revenue"].includes(
+    const money = columns.find((c) => c.type === 'money');
+    const grouped = ['sales', 'agencies', 'airlines', 'revenue'].includes(
         String(values.type),
     );
     const chart =
@@ -38,10 +38,10 @@ export default function Reports({
                   currency: String(values.currency),
                   data: rows.slice(0, 31).map((r) => ({
                       label:
-                          typeof r.label === "string" ||
-                          typeof r.label === "number"
+                          typeof r.label === 'string' ||
+                          typeof r.label === 'number'
                               ? String(r.label)
-                              : "",
+                              : '',
 
                       value: (r[money.key] as { amount: number }).amount,
                   })),
@@ -55,7 +55,7 @@ export default function Reports({
                 title={title}
                 description={`${values.from} to ${values.to} · ${values.currency}`}
             >
-                <a href={exportUrl} className={buttonClasses("outline")}>
+                <a href={exportUrl} className={buttonClasses('outline')}>
                     <Download /> Export CSV (Excel)
                 </a>
                 <Button variant="outline" onClick={() => window.print()}>
