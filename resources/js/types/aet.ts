@@ -1,6 +1,8 @@
 /** Types for the data sent by the Laravel controllers. */
+/** Money as sent by Laravel: `amount` is in minor units (cents), so 12345 means 123.45. */
 export type MoneyValue = { amount: number; currency: string };
 
+/** The kinds of form input the generic form builder (components/aet/form.tsx) can draw. */
 export type FieldType =
     | 'text'
     | 'email'
@@ -14,8 +16,10 @@ export type FieldType =
     | 'file'
     | 'hidden';
 
+/** One choice in a select list or a group of checkboxes. `value` is sent, `label` is shown. */
 export type Option = { value: string; label: string };
 
+/** Describes one form field. The server sends these so forms can be built without custom code. */
 export type FieldDef = {
     name: string;
     label: string;
@@ -26,6 +30,7 @@ export type FieldDef = {
     help?: string | null;
 };
 
+/** A button/action on a table row. Can open a small form (`fields`) and ask for confirmation. */
 export type ActionDef = {
     label: string;
     url: string;
@@ -35,14 +40,17 @@ export type ActionDef = {
     fields: FieldDef[];
 };
 
+/** One table column. `key` matches a key in Row.cells; `type` decides how the cell is drawn. */
 export type Column = {
     key: string;
     label: string;
     type?: 'text' | 'money' | 'status' | 'date' | 'bool' | 'image';
 };
 
+/** Anything a table cell can hold. */
 export type CellValue = string | number | boolean | null | MoneyValue;
 
+/** One table row: an id, an optional link to open it, its cell values and optional actions. */
 export type Row = {
     id: string | number;
     href?: string;
@@ -50,6 +58,7 @@ export type Row = {
     actions?: ActionDef[];
 };
 
+/** A page of table rows in Laravel's pagination format (see the Paginated JSON response). */
 export type Paginated = {
     data: Row[];
     current_page: number;
@@ -59,6 +68,7 @@ export type Paginated = {
     next_page_url: string | null;
 };
 
+/** An airport as returned by the airport search (used by the autocomplete). */
 export type Airport = {
     iata_code: string;
     name: string;
@@ -66,6 +76,7 @@ export type Airport = {
     country: string;
 };
 
+/** One flight leg between two airports. `layoverMinutes` is the wait AFTER landing, before the next one. */
 export type Segment = {
     flightNumber: string;
     origin: string;
@@ -76,6 +87,7 @@ export type Segment = {
     layoverMinutes: number;
 };
 
+/** One direction of a trip (for example outbound). Made of one or more segments. */
 export type Slice = {
     origin: string;
     destination: string;
@@ -86,6 +98,7 @@ export type Slice = {
     segments: Segment[];
 };
 
+/** Price split into parts, all in minor units (cents) of `currency`. `total` is what is charged. */
 export type PriceBreakdownData = {
     currency: string;
     fare: number;
@@ -95,6 +108,7 @@ export type PriceBreakdownData = {
     total: number;
 };
 
+/** One flight offer shown as a result card. `slices` has one item per direction of travel. */
 export type Offer = {
     id: string;
     supplier: string;
@@ -110,6 +124,7 @@ export type Offer = {
     price: PriceBreakdownData;
 };
 
+/** The search values the user submitted. Counts may be strings because they come from the URL. */
 export type SearchCriteria = {
     trip_type: 'one_way' | 'round_trip' | 'multi_city';
     origin?: string;
@@ -123,6 +138,7 @@ export type SearchCriteria = {
     cabin: string;
 };
 
+/** One summary tile on a dashboard (label, number or money value, icon name, small hint). */
 export type StatData = {
     label: string;
     value: number | MoneyValue;

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import FlightSearchForm from '@/components/aet/flight-search';
+import { Jetliner, SkyBackdrop } from '@/components/aet/sky';
 import { CurrencyDisplay, EmptyState, StatusBadge } from '@/components/aet/ui';
 import { formatMoney, humanize } from '@/lib/format';
 import type { MoneyValue, StatData } from '@/types';
@@ -118,62 +119,36 @@ export default function AgencyDashboard({
         <>
             <Head title="Home" />
 
-            {/* Welcome and wallet */}
-            <section className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#06122a] via-[#0b1f3a] to-[#1d4ed8] px-6 pt-8 pb-28 text-white shadow-xl shadow-blue-950/10 sm:px-10 sm:pt-10">
-                <svg
-                    aria-hidden
-                    className="absolute inset-0 -z-10 size-full"
-                    viewBox="0 0 1200 400"
-                    preserveAspectRatio="xMaxYMid slice"
-                    fill="none"
-                >
-                    <circle
-                        cx="1020"
-                        cy="120"
-                        r="220"
-                        fill="#60a5fa"
-                        opacity="0.12"
-                    />
-                    <circle
-                        cx="1100"
-                        cy="60"
-                        r="120"
-                        fill="#93c5fd"
-                        opacity="0.12"
-                    />
-                    <path
-                        d="M-20 330C300 300 700 210 1120 40"
-                        stroke="#93c5fd"
-                        strokeWidth="1.5"
-                        strokeDasharray="3 10"
-                        strokeLinecap="round"
-                        opacity="0.5"
-                    />
-                </svg>
+            {/* WELCOME AND WALLET: a light sky banner, so the first impression is calm and bright. */}
+            <section className="relative isolate overflow-hidden rounded-[2rem] border border-blue-100 px-6 pt-8 pb-28 shadow-xl shadow-blue-900/5 sm:px-10 sm:pt-10">
+                {/* Pale sky, clouds and a dotted flight path behind everything else. */}
+                <SkyBackdrop />
                 <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+                    {/* Left: greeting, reassurance and shortcuts. */}
                     <div>
-                        <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+                        <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-3 py-1 text-xs font-semibold text-brand backdrop-blur">
                             <ShieldCheck
-                                className="size-4 text-emerald-300"
+                                className="size-4 text-emerald-600"
                                 aria-hidden
                             />{' '}
                             Verified partner · {agency.code}
                         </p>
-                        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                             {greeting()}, {agency.name}
                         </h1>
-                        <p className="mt-2 max-w-md text-blue-100">
+                        <p className="mt-2 max-w-md text-soft">
                             Your account is active. Search any route, and we
                             will confirm the price before a single payment is
                             taken.
                         </p>
+                        {/* Shortcut chips; each one is only shown if the user has the permission. */}
                         {shortcuts.length > 0 && (
                             <div className="mt-6 flex flex-wrap gap-2">
                                 {shortcuts.map((s) => (
                                     <Link
                                         key={s.href}
                                         href={s.href}
-                                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur transition hover:bg-white/20"
+                                        className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-sm font-semibold text-brand backdrop-blur transition hover:bg-white hover:shadow-md"
                                     >
                                         <s.icon
                                             className="size-4"
@@ -186,41 +161,49 @@ export default function AgencyDashboard({
                         )}
                     </div>
 
-                    {wallet && (
-                        <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-                            <p className="flex items-center gap-2 text-sm text-blue-100">
-                                <Wallet className="size-4" aria-hidden /> Wallet
-                                balance
-                            </p>
-                            <p className="mt-1 font-display text-4xl font-extrabold tracking-tight tabular-nums">
-                                {formatMoney(wallet.available, wallet.currency)}
-                            </p>
-                            <dl className="mt-4 flex gap-8 border-t border-white/15 pt-4 text-sm">
-                                <div>
-                                    <dt className="text-blue-200">
-                                        Held for trips
-                                    </dt>
-                                    <dd className="font-semibold tabular-nums">
-                                        {formatMoney(
-                                            wallet.reserved,
-                                            wallet.currency,
-                                        )}
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt className="text-blue-200">
-                                        Awaiting approval
-                                    </dt>
-                                    <dd className="font-semibold tabular-nums">
-                                        {formatMoney(
-                                            wallet.pendingDeposits,
-                                            wallet.currency,
-                                        )}
-                                    </dd>
-                                </div>
-                            </dl>
-                        </div>
-                    )}
+                    {/* Right: an aircraft above the wallet balance card (aircraft hidden on small screens). */}
+                    <div>
+                        <Jetliner className="mb-3 ml-auto hidden w-60 -rotate-[4deg] drop-shadow-xl lg:block" />
+                        {wallet && (
+                            <div className="rounded-3xl border border-white bg-white/90 p-6 shadow-xl shadow-blue-900/10 backdrop-blur-md">
+                                <p className="flex items-center gap-2 text-sm text-soft">
+                                    <Wallet className="size-4" aria-hidden />{' '}
+                                    Wallet balance
+                                </p>
+                                {/* The balance is a number in minor units formatted by formatMoney (no floating point maths). */}
+                                <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-ink tabular-nums">
+                                    {formatMoney(
+                                        wallet.available,
+                                        wallet.currency,
+                                    )}
+                                </p>
+                                <dl className="mt-4 flex gap-8 border-t border-line pt-4 text-sm">
+                                    <div>
+                                        <dt className="text-soft">
+                                            Held for trips
+                                        </dt>
+                                        <dd className="font-semibold tabular-nums">
+                                            {formatMoney(
+                                                wallet.reserved,
+                                                wallet.currency,
+                                            )}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="text-soft">
+                                            Awaiting approval
+                                        </dt>
+                                        <dd className="font-semibold tabular-nums">
+                                            {formatMoney(
+                                                wallet.pendingDeposits,
+                                                wallet.currency,
+                                            )}
+                                        </dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </section>
 
@@ -423,21 +406,24 @@ export default function AgencyDashboard({
                         </section>
                     )}
 
-                    <section className="rounded-2xl bg-gradient-to-br from-[#0b1f3a] to-[#1d4ed8] p-5 text-white">
-                        <LifeBuoy
-                            className="size-6 text-blue-200"
+                    {/* Support card: light blue, with a small aircraft for a friendly, travel-themed feel. */}
+                    <section className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-[#e8f1ff] to-white p-5">
+                        <Plane
                             aria-hidden
+                            className="absolute -right-3 -bottom-4 size-24 -rotate-12 text-brand/10"
+                            strokeWidth={1.2}
                         />
-                        <p className="mt-2 font-display text-lg font-extrabold">
+                        <LifeBuoy className="size-6 text-brand" aria-hidden />
+                        <p className="mt-2 font-display text-lg font-extrabold text-ink">
                             Need a hand?
                         </p>
-                        <p className="mt-1 text-sm text-blue-100">
+                        <p className="mt-1 text-sm text-soft">
                             Our team supports partner agencies directly. Ask
                             about a booking, a refund or your account.
                         </p>
                         <Link
                             href="/support"
-                            className="mt-4 inline-block rounded-full bg-white px-4 py-2 text-sm font-bold text-brand hover:bg-blue-50"
+                            className="mt-4 inline-block rounded-full bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand-dark"
                         >
                             Contact support
                         </Link>

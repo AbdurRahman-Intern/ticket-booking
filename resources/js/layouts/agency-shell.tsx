@@ -196,7 +196,7 @@ export default function AgencyShell({ children }: { children: ReactNode }) {
                                 onClick={() => setMenu(!menu)}
                                 className="flex cursor-pointer items-center gap-2 rounded-full p-1 pr-2 hover:bg-slate-500/10"
                             >
-                                <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-navy to-brand text-sm font-bold text-white">
+                                <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-[#60a5fa] to-brand text-sm font-bold text-white">
                                     {initials}
                                 </span>
                                 <ChevronDown
@@ -278,7 +278,7 @@ export default function AgencyShell({ children }: { children: ReactNode }) {
                         type="button"
                         aria-label="Close menu"
                         onClick={() => setMobile(false)}
-                        className="flex-1 bg-slate-950/50"
+                        className="flex-1 bg-slate-900/25"
                     />
                 </div>
             )}

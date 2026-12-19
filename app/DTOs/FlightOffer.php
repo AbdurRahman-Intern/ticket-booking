@@ -5,6 +5,9 @@ namespace App\DTOs;
 /**
  * One normalised search result. Each provider converts its own response into
  * this shape, so the rest of the application never sees supplier formats.
+ *
+ * Money rule: all prices are integers in "minor units" (cents for USD, so $12.34 is 1234).
+ * Never use floats for money, because they cannot store most decimals exactly.
  */
 final readonly class FlightOffer
 {
@@ -31,19 +34,32 @@ final readonly class FlightOffer
         public bool $isDemo,
     ) {}
 
-    /** What we owe the supplier, before the platform service fee. */
+    /**
+     * What we owe the supplier, before the platform service fee.
+     *
+     * @return int total in minor units (fare + taxes + supplier fees)
+     */
     public function supplierTotal(): int
     {
         return $this->fareMinor + $this->taxesMinor + $this->supplierFeesMinor;
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * Turn the offer into a plain array (for example to store it in the session or cache).
+     *
+     * @return array<string, mixed>
+     */
     public function toArray(): array
     {
         return get_object_vars($this);
     }
 
-    /** @param array<string, mixed> $data */
+    /**
+     * Rebuild an offer from the array made by toArray(). The array keys must match
+     * the constructor parameter names exactly, because they are spread as named arguments.
+     *
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(...$data);

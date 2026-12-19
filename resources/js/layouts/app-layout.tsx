@@ -356,10 +356,10 @@ function AdminShell({ children }: { children: ReactNode }) {
             </nav>
             {!small && (
                 <div className="p-3">
-                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0b1f3a] via-[#123a7a] to-[#2563eb] p-4 text-white">
+                    <div className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-b from-[#e8f1ff] via-[#f3f8ff] to-white p-4 text-ink">
                         <Plane
                             aria-hidden
-                            className="absolute top-3 -right-3 size-24 -rotate-12 text-white/25"
+                            className="absolute top-3 -right-3 size-24 -rotate-12 text-brand/15"
                             strokeWidth={1.2}
                         />
                         <p className="relative font-display text-lg leading-tight font-extrabold">
@@ -367,7 +367,7 @@ function AdminShell({ children }: { children: ReactNode }) {
                                 ? 'Connect suppliers'
                                 : 'Need help?'}
                         </p>
-                        <p className="relative mt-1 mb-3 text-xs text-white/85">
+                        <p className="relative mt-1 mb-3 text-xs text-soft">
                             {auth.isSuperAdmin
                                 ? 'Add and test airline provider connections.'
                                 : 'Our team supports partner agencies directly.'}
@@ -378,7 +378,7 @@ function AdminShell({ children }: { children: ReactNode }) {
                                     ? '/admin/suppliers'
                                     : '/support'
                             }
-                            className="relative block rounded-lg bg-white/95 px-3 py-2 text-center text-xs font-bold text-brand hover:bg-white"
+                            className="relative block rounded-lg bg-brand px-3 py-2 text-center text-xs font-bold text-white hover:bg-brand-dark"
                         >
                             {auth.isSuperAdmin
                                 ? 'Manage suppliers'
@@ -407,7 +407,7 @@ function AdminShell({ children }: { children: ReactNode }) {
                         type="button"
                         aria-label="Close menu"
                         onClick={() => setMobile(false)}
-                        className="flex-1 bg-slate-950/50 p-4"
+                        className="flex-1 bg-slate-900/25 p-4"
                     >
                         <X className="size-6 text-white" />
                     </button>

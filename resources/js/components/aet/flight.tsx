@@ -122,7 +122,7 @@ export function FlightResultCard({
         <Card className="overflow-hidden transition-shadow hover:shadow-md">
             <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center">
                 <div className="flex items-center gap-3 lg:w-48">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-navy text-xs font-bold text-white">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand text-xs font-bold text-white">
                         {offer.airlineCode}
                     </span>
                     <div>

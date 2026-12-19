@@ -11,11 +11,8 @@ import {
     CircleCheck,
     Clock,
     Inbox,
-    Monitor,
-    Moon,
     Plane,
     RotateCcw,
-    Sun,
     Ticket,
     TrendingUp,
     Users,
@@ -24,7 +21,6 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Card } from '@/components/ui/card';
-import { useAppearance } from '@/hooks/use-appearance';
 import { formatMoney, humanize } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { MoneyValue, PriceBreakdownData, StatData } from '@/types';
@@ -231,12 +227,12 @@ export function WalletCard({
     pending?: number;
 }) {
     return (
-        <div className="relative overflow-hidden rounded-2xl bg-navy p-6 text-white">
+        <div className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-white via-[#eef5ff] to-[#dbeafe] p-6 text-ink shadow-sm">
             <Plane
-                className="absolute -right-4 -bottom-6 size-36 -rotate-12 text-white/5"
+                className="absolute -right-4 -bottom-6 size-36 -rotate-12 text-brand/10"
                 aria-hidden
             />
-            <p className="flex items-center gap-2 text-sm text-sky-200">
+            <p className="flex items-center gap-2 text-sm text-soft">
                 <Wallet className="size-4" aria-hidden /> Available wallet
                 balance
             </p>
@@ -245,14 +241,14 @@ export function WalletCard({
             </p>
             <dl className="mt-5 flex flex-wrap gap-8 text-sm">
                 <div>
-                    <dt className="text-sky-200">Reserved</dt>
+                    <dt className="text-soft">Reserved</dt>
                     <dd className="font-semibold tabular-nums">
                         {formatMoney(reserved, currency)}
                     </dd>
                 </div>
                 {pending !== undefined && (
                     <div>
-                        <dt className="text-sky-200">Pending deposits</dt>
+                        <dt className="text-soft">Pending deposits</dt>
                         <dd className="font-semibold tabular-nums">
                             {formatMoney(pending, currency)}
                         </dd>
@@ -369,31 +365,14 @@ export function StepIndicator({
     );
 }
 
-export function ThemeToggle({ className }: { className?: string }) {
-    const { appearance, updateAppearance } = useAppearance();
-    const next =
-        appearance === 'light'
-            ? 'dark'
-            : appearance === 'dark'
-              ? 'system'
-              : 'light';
-    const Icon =
-        appearance === 'light' ? Sun : appearance === 'dark' ? Moon : Monitor;
+/**
+ * Dark mode is disabled (the design is light-only), so the theme button renders nothing.
+ * The component is kept so existing pages that place it do not need to change.
+ */
+export function ThemeToggle(props: { className?: string }) {
+    void props; // The prop is accepted but unused.
 
-    return (
-        <button
-            type="button"
-            onClick={() => updateAppearance(next)}
-            title={`Theme: ${appearance}. Click for ${next}.`}
-            aria-label={`Switch theme to ${next}`}
-            className={cn(
-                'grid size-9 cursor-pointer place-items-center rounded-lg hover:bg-slate-500/10 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none',
-                className,
-            )}
-        >
-            <Icon className="size-4" />
-        </button>
-    );
+    return null;
 }
 
 export function Tabs({

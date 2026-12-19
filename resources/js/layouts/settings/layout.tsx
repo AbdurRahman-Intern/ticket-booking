@@ -10,6 +10,7 @@ import { edit } from '@/auth-routes/profile';
 import { edit as editSecurity } from '@/auth-routes/security';
 import type { NavItem } from '@/types';
 
+// Links in the settings side menu. `icon: null` means no icon is drawn.
 const sidebarNavItems: NavItem[] = [
     {
         title: 'Profile',
@@ -28,22 +29,30 @@ const sidebarNavItems: NavItem[] = [
     },
 ];
 
+/**
+ * Layout used by the Settings pages (profile, security, appearance).
+ * Shows a side menu on the left and the current page (`children`) on the right.
+ */
 export default function SettingsLayout({ children }: PropsWithChildren) {
+    // Helper that tells us if a link matches the current URL, used to highlight the active item.
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
         <div className="px-4 py-6">
+            {/* Page heading. */}
             <Heading
                 title="Settings"
                 description="Manage your profile and account settings"
             />
 
+            {/* Side menu (stacked on small screens, side by side on large screens). */}
             <div className="flex flex-col lg:flex-row lg:space-x-12">
                 <aside className="w-full max-w-xl lg:w-48">
                     <nav
                         className="flex flex-col space-y-1 space-x-0"
                         aria-label="Settings"
                     >
+                        {/* One button per menu item; the active one gets a grey background (bg-muted). */}
                         {sidebarNavItems.map((item, index) => (
                             <Button
                                 key={`${toUrl(item.href)}-${index}`}
@@ -65,8 +74,10 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                     </nav>
                 </aside>
 
+                {/* Divider shown only on small screens between the menu and the content. */}
                 <Separator className="my-6 lg:hidden" />
 
+                {/* Content area where the current settings page is rendered. */}
                 <div className="flex-1 md:max-w-2xl">
                     <section className="max-w-xl space-y-12">
                         {children}

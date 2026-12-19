@@ -26,6 +26,12 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import FlightSearchForm from '@/components/aet/flight-search';
+import {
+    AirplaneWindow,
+    Cloud,
+    Jetliner,
+    SkyBackdrop,
+} from '@/components/aet/sky';
 import { Field, RadioGroup, Textarea } from '@/components/aet/form';
 import { Button, buttonClasses } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -218,7 +224,7 @@ function ProductPreview() {
                     <span className="size-2.5 rounded-full bg-amber-400" />
                     <span className="size-2.5 rounded-full bg-green-400" />
                     <span className="ml-3 rounded-md bg-surface px-3 py-0.5 text-[11px] text-soft">
-                        agency.aettickets.example
+                        agency.ataflights.example
                     </span>
                 </div>
                 <div className="grid grid-cols-[3.5rem_1fr]">
@@ -393,115 +399,86 @@ export default function Home({
                 <meta name="description" content={content.hero_text} />
             </Head>
 
-            <section
-                id="home"
-                className="relative isolate overflow-hidden bg-gradient-to-br from-[#06122a] via-[#0b1f3a] to-[#1d4ed8] text-white"
-            >
-                {/* Inline artwork: sun, layered mountains and a flight path. No image download. */}
-                <svg
-                    aria-hidden
-                    className="absolute inset-0 -z-10 size-full"
-                    viewBox="0 0 1440 620"
-                    preserveAspectRatio="xMidYMax slice"
-                    fill="none"
-                >
-                    <defs>
-                        <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
-                            <stop
-                                offset="0"
-                                stopColor="#bfdbfe"
-                                stopOpacity="0.9"
-                            />
-                            <stop
-                                offset="1"
-                                stopColor="#2563eb"
-                                stopOpacity="0"
-                            />
-                        </radialGradient>
-                        <pattern
-                            id="grid"
-                            width="32"
-                            height="32"
-                            patternUnits="userSpaceOnUse"
-                        >
-                            <circle
-                                cx="2"
-                                cy="2"
-                                r="1"
-                                fill="#fff"
-                                opacity="0.12"
-                            />
-                        </pattern>
-                    </defs>
-                    <rect width="1440" height="620" fill="url(#grid)" />
-                    <circle cx="1090" cy="330" r="260" fill="url(#sun)" />
-                    <path
-                        d="M0 620V470L180 380l140 90 200-150 190 170 150-110 220 160 170-130 190 120V620Z"
-                        fill="#081a33"
-                        opacity="0.55"
-                    />
-                    <path
-                        d="M0 620V540l220-90 180 70 240-120 230 150 190-90 380 110V620Z"
-                        fill="#050f20"
-                        opacity="0.75"
-                    />
-                    <path
-                        d="M-20 470C320 440 760 330 1180 90"
-                        stroke="#93c5fd"
-                        strokeWidth="2"
-                        strokeDasharray="4 12"
-                        strokeLinecap="round"
-                        opacity="0.8"
-                    />
-                </svg>
-                <Plane
-                    aria-hidden
-                    className="absolute top-24 right-[9%] -z-0 hidden size-44 -rotate-[18deg] text-white drop-shadow-2xl lg:block"
-                    strokeWidth={1}
-                />
+            {/*
+              HERO: a light sky scene. Text on the left, a large aircraft illustration on the right.
+              The search card below overlaps the bottom of this section (negative margin).
+            */}
+            <section id="home" className="relative isolate overflow-hidden">
+                {/* Pale-blue sky, clouds and a dotted flight path (see components/aet/sky.tsx). */}
+                <SkyBackdrop />
 
-                <div className="mx-auto max-w-7xl px-4 pt-20 pb-44 sm:px-6 sm:pt-28">
-                    <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide backdrop-blur">
-                        <span className="size-1.5 rounded-full bg-[#60a5fa]" />{' '}
-                        B2B flight booking for travel agencies
-                    </p>
-                    <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-                        {content.hero_title}
-                    </h1>
-                    <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-                        {content.hero_text}
-                    </p>
-                    <div className="mt-9 flex flex-wrap gap-3">
-                        <a
-                            href="#search"
-                            className={buttonClasses(
-                                'default',
-                                'lg',
-                                'rounded-full bg-white px-7 text-brand shadow-xl shadow-black/20 hover:bg-white/90',
-                            )}
-                        >
-                            Search Flights <ArrowRight />
-                        </a>
-                        <a
-                            href="#contact"
-                            className={buttonClasses(
-                                'outline',
-                                'lg',
-                                'rounded-full border-white/30 bg-white/5 px-7 text-white backdrop-blur hover:bg-white/15',
-                            )}
-                        >
-                            Become a Partner
-                        </a>
-                        <Link
-                            href="/login"
-                            className={buttonClasses(
-                                'ghost',
-                                'lg',
-                                'rounded-full px-6 text-white hover:bg-white/10',
-                            )}
-                        >
-                            Agency Login
-                        </Link>
+                <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-16 pb-44 sm:px-6 sm:pt-24 lg:grid-cols-[1.05fr_1fr]">
+                    {/* Left column: message and calls to action. */}
+                    <div>
+                        <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-brand shadow-sm backdrop-blur">
+                            <Plane
+                                className="size-3.5 -rotate-45"
+                                aria-hidden
+                            />{' '}
+                            B2B flight booking for travel agencies
+                        </p>
+                        <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance text-ink sm:text-6xl">
+                            {content.hero_title}
+                        </h1>
+                        <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">
+                            {content.hero_text}
+                        </p>
+                        <div className="mt-9 flex flex-wrap gap-3">
+                            {/* Scrolls down to the search card. */}
+                            <a
+                                href="#search"
+                                className={buttonClasses(
+                                    'default',
+                                    'lg',
+                                    'rounded-full px-7 shadow-xl shadow-brand/25',
+                                )}
+                            >
+                                Search Flights <ArrowRight />
+                            </a>
+                            {/* Scrolls down to the partner inquiry form. */}
+                            <a
+                                href="#contact"
+                                className={buttonClasses(
+                                    'outline',
+                                    'lg',
+                                    'rounded-full border-blue-200 bg-white/80 px-7 text-brand backdrop-blur hover:bg-white',
+                                )}
+                            >
+                                Become a Partner
+                            </a>
+                            <Link
+                                href="/login"
+                                className={buttonClasses(
+                                    'ghost',
+                                    'lg',
+                                    'rounded-full px-6 text-ink hover:bg-white/70',
+                                )}
+                            >
+                                Agency Login
+                            </Link>
+                        </div>
+                    </div>
+
+                    {/* Right column: the aircraft with two small reassurance chips floating around it. */}
+                    <div className="relative mx-auto w-full max-w-xl">
+                        {/* A slight tilt makes the jet look like it is climbing. */}
+                        <Jetliner className="-rotate-[5deg] drop-shadow-[0_30px_40px_rgba(37,99,235,0.25)]" />
+
+                        {/* Floating chips are decoration; they only state facts about how the platform works. */}
+                        <div className="absolute -top-2 left-0 flex items-center gap-2 rounded-2xl border border-blue-100 bg-white/90 px-4 py-2.5 text-sm font-semibold shadow-xl shadow-blue-900/10 backdrop-blur">
+                            <ShieldCheck
+                                className="size-5 text-emerald-600"
+                                aria-hidden
+                            />
+                            Verified partner agencies
+                        </div>
+                        <div className="absolute right-0 -bottom-6 flex items-center gap-2 rounded-2xl border border-blue-100 bg-white/90 px-4 py-2.5 text-sm font-semibold shadow-xl shadow-blue-900/10 backdrop-blur">
+                            <BadgeCheck
+                                className="size-5 text-brand"
+                                aria-hidden
+                            />
+                            Prices confirmed before you pay
+                        </div>
                     </div>
                 </div>
             </section>
@@ -510,14 +487,14 @@ export default function Home({
                 id="search"
                 className="relative z-10 mx-auto -mt-32 max-w-6xl scroll-mt-24 px-4 sm:px-6"
             >
-                <div className="rounded-[2rem] border border-white/60 bg-surface/95 p-5 shadow-2xl shadow-slate-900/20 backdrop-blur sm:p-7 dark:border-line">
+                <div className="rounded-[2rem] border border-white/60 bg-surface/95 p-5 shadow-2xl shadow-blue-900/10 backdrop-blur sm:p-7">
                     {content.public_search_enabled === '1' ? (
                         <>
                             <FlightSearchForm />
                             <p className="mt-4 text-xs text-soft">
-                                Results are demonstration data until airline
-                                connections are live. Booking requires an agency
-                                account.
+                                Sign in with your agency account to see flights
+                                and prices. Agency accounts are created by
+                                ATAFlights.
                             </p>
                         </>
                     ) : (
@@ -618,7 +595,7 @@ export default function Home({
                                         className="h-16 object-contain"
                                     />
                                 ) : (
-                                    <span className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] font-display text-xl font-extrabold text-white">
+                                    <span className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-[#60a5fa] to-[#2563eb] font-display text-xl font-extrabold text-white">
                                         {p.name
                                             .split(' ')
                                             .map((w) => w[0])
@@ -655,30 +632,38 @@ export default function Home({
                 )}
             </Section>
 
+            {/* CALL TO ACTION: a light band with an aircraft-window picture and a clear partner button. */}
             <section className="px-4 sm:px-6">
-                <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0b1f3a] via-brand to-[#60a5fa] px-8 py-14 text-center text-white sm:px-16">
-                    <Plane
-                        aria-hidden
-                        className="absolute -right-6 -bottom-8 size-56 -rotate-12 text-white/15"
-                        strokeWidth={1}
+                <div className="relative mx-auto grid max-w-7xl items-center gap-8 overflow-hidden rounded-[2rem] border border-blue-100 bg-gradient-to-r from-[#dbeafe] via-[#e8f1ff] to-white px-8 py-12 sm:px-16 md:grid-cols-[1.3fr_1fr]">
+                    {/* A soft cloud behind the text adds depth without adding clutter. */}
+                    <Cloud
+                        className="absolute -bottom-4 left-[-2%] w-64"
+                        opacity={0.8}
                     />
-                    <h2 className="relative font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                        Ready to grow your agency with us?
-                    </h2>
-                    <p className="relative mx-auto mt-3 max-w-xl text-white/85">
-                        Tell us about your agency. We review every application
-                        personally.
-                    </p>
-                    <a
-                        href="#contact"
-                        className={buttonClasses(
-                            'default',
-                            'lg',
-                            'relative mt-7 rounded-full bg-white px-8 text-brand hover:bg-white/90',
-                        )}
-                    >
-                        Become a Partner <ArrowRight />
-                    </a>
+                    <div className="relative">
+                        <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                            Ready to grow your agency with us?
+                        </h2>
+                        <p className="mt-3 max-w-xl text-soft">
+                            Tell us about your agency. We review every
+                            application personally.
+                        </p>
+                        {/* Scrolls to the partner inquiry form further down the page. */}
+                        <a
+                            href="#contact"
+                            className={buttonClasses(
+                                'default',
+                                'lg',
+                                'mt-7 rounded-full px-8 shadow-xl shadow-brand/25',
+                            )}
+                        >
+                            Become a Partner <ArrowRight />
+                        </a>
+                    </div>
+                    {/* The cabin-window picture, hidden on very small screens to keep the band compact. */}
+                    <div className="relative mx-auto hidden w-44 md:block">
+                        <AirplaneWindow className="drop-shadow-2xl" />
+                    </div>
                 </div>
             </section>
 

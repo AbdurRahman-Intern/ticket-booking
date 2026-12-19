@@ -96,7 +96,7 @@ export function DialogContent({ className, children }: ComponentProps<'div'>) {
             ref={ref}
             onClose={() => setOpen(false)}
             className={cn(
-                'm-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink shadow-2xl backdrop:bg-slate-950/50',
+                'm-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink shadow-2xl backdrop:bg-slate-900/25',
                 className,
             )}
         >

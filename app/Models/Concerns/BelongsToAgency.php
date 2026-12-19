@@ -16,17 +16,30 @@ use Illuminate\Support\Facades\Auth;
  */
 trait BelongsToAgency
 {
+    /**
+     * Laravel runs this automatically when the model boots (name = "boot" + trait name).
+     * It registers a filter that is added to every query on the model.
+     *
+     * @return void
+     */
     protected static function bootBelongsToAgency(): void
     {
         static::addGlobalScope('agency', function (Builder $query) {
+            // The signed-in user's agency. Null means platform staff or no user (console), so no filter.
             $agencyId = Auth::user()?->agency_id;
 
             if ($agencyId !== null) {
+                // Only rows of the user's own agency; the table name avoids clashes when joining tables.
                 $query->where($query->getModel()->getTable().'.agency_id', $agencyId);
             }
         });
     }
 
+    /**
+     * The agency that owns this record.
+     *
+     * @return BelongsTo<Agency>
+     */
     public function agency(): BelongsTo
     {
         return $this->belongsTo(Agency::class);

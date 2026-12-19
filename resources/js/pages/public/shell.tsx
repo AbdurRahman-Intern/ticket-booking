@@ -137,15 +137,15 @@ export default function PublicShell({
                 {children}
             </main>
 
-            <footer className="relative bg-[#08142a] text-sm text-slate-300">
+            <footer className="relative border-t border-blue-100 bg-[#eef5ff] text-sm text-slate-600">
                 <div
                     aria-hidden
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0b1f3a] via-brand to-[#60a5fa]"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#60a5fa] via-brand to-[#60a5fa]"
                 />
                 <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
                     <div className="space-y-4">
-                        <Logo light />
-                        <p className="max-w-xs text-slate-400">
+                        <Logo />
+                        <p className="max-w-xs text-slate-500">
                             A B2B flight booking platform for professional
                             travel agencies, operated by Afghan Travel Agency
                             (ATA).
@@ -159,7 +159,7 @@ export default function PublicShell({
                                         target="_blank"
                                         rel="noreferrer"
                                         aria-label={label}
-                                        className="rounded-full bg-white/10 p-2.5 transition-colors hover:bg-brand"
+                                        className="rounded-full bg-white p-2.5 text-brand shadow-sm transition-colors hover:bg-brand hover:text-white"
                                     >
                                         <Icon className="size-4" />
                                     </a>
@@ -167,7 +167,7 @@ export default function PublicShell({
                                     <span
                                         key={label}
                                         title={`${label}: not set yet`}
-                                        className="rounded-full bg-white/5 p-2.5 text-slate-500"
+                                        className="rounded-full bg-white/60 p-2.5 text-slate-400"
                                     >
                                         <Icon className="size-4" />
                                     </span>
@@ -176,7 +176,7 @@ export default function PublicShell({
                         </div>
                     </div>
                     <div>
-                        <h2 className="mb-4 font-display font-bold text-white">
+                        <h2 className="mb-4 font-display font-bold text-ink">
                             Quick links
                         </h2>
                         <ul className="space-y-2.5">
@@ -184,7 +184,7 @@ export default function PublicShell({
                                 <li key={label}>
                                     <a
                                         href={href}
-                                        className="transition-colors hover:text-white"
+                                        className="transition-colors hover:text-brand"
                                     >
                                         {label}
                                     </a>
@@ -193,7 +193,7 @@ export default function PublicShell({
                         </ul>
                     </div>
                     <div>
-                        <h2 className="mb-4 font-display font-bold text-white">
+                        <h2 className="mb-4 font-display font-bold text-ink">
                             Services
                         </h2>
                         <ul className="space-y-2.5">
@@ -204,7 +204,7 @@ export default function PublicShell({
                         </ul>
                     </div>
                     <div>
-                        <h2 className="mb-4 font-display font-bold text-white">
+                        <h2 className="mb-4 font-display font-bold text-ink">
                             Contact
                         </h2>
                         <ul className="space-y-3">
@@ -227,17 +227,17 @@ export default function PublicShell({
                         </ul>
                     </div>
                 </div>
-                <div className="border-t border-white/10">
-                    <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:px-6">
+                <div className="border-t border-blue-100">
+                    <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:px-6">
                         <span>
                             © {new Date().getFullYear()} ATAFlights, Afghan
                             Travel Agency.
                         </span>
                         <span className="flex gap-5">
-                            <Link href="/privacy" className="hover:text-white">
+                            <Link href="/privacy" className="hover:text-brand">
                                 Privacy policy
                             </Link>
-                            <Link href="/terms" className="hover:text-white">
+                            <Link href="/terms" className="hover:text-brand">
                                 Terms and conditions
                             </Link>
                         </span>

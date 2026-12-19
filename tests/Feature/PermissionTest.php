@@ -68,14 +68,30 @@ class PermissionTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_public_search_validates_and_returns_demo_offers(): void
+    /** A valid search query string, built once so each test below stays short. */
+    private function searchQuery(): string
     {
-        $query = http_build_query([
+        return http_build_query([
             'provider' => 'mock', 'trip_type' => 'one_way', 'origin' => 'KBL', 'destination' => 'DXB',
             'depart_date' => now()->addWeek()->toDateString(), 'adults' => 1, 'cabin' => 'economy',
         ]);
+    }
 
-        $this->getJson("/flights/offers?{$query}")->assertOk()->assertJsonPath('offers.0.isDemo', true);
+    public function test_guest_search_is_sent_to_login_and_sees_no_flights(): void
+    {
+        // The page redirects to the login page instead of showing results.
+        $this->get('/flights?'.$this->searchQuery())->assertRedirect('/login');
+
+        // The JSON endpoint that holds the fares refuses guests outright.
+        $this->getJson('/flights/offers?'.$this->searchQuery())->assertUnauthorized();
+    }
+
+    public function test_signed_in_agency_search_validates_and_returns_demo_offers(): void
+    {
+        $this->actingAs($this->makeAgencyUser($this->makeAgency(), ['flights.search']));
+
+        $this->getJson('/flights/offers?'.$this->searchQuery())->assertOk()->assertJsonPath('offers.0.isDemo', true);
+        // Missing search fields are rejected by server-side validation.
         $this->getJson('/flights/offers?provider=mock')->assertStatus(422);
     }
 }

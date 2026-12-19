@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Jetliner, SkyBackdrop } from '@/components/aet/sky';
 import { cn } from '@/lib/utils';
 
 export const tones = {
@@ -156,6 +157,10 @@ export function StatTile({
 }
 
 /** Red banner with a mountain skyline, drawn in SVG so no image has to be downloaded. */
+/**
+ * The welcome banner at the top of the owner dashboard.
+ * Light sky background with an aircraft, in line with the rest of the design.
+ */
 export function HeroBanner({
     eyebrow,
     title,
@@ -166,55 +171,19 @@ export function HeroBanner({
     text: string;
 }) {
     return (
-        <section className="relative isolate flex min-h-52 items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b1f3a] via-[#123a7a] to-[#2563eb] p-6 text-white sm:p-8">
-            <svg
-                aria-hidden
-                className="absolute inset-0 -z-10 size-full"
-                viewBox="0 0 800 260"
-                preserveAspectRatio="xMaxYMax slice"
-                fill="none"
-            >
-                <defs>
-                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#fff" stopOpacity="0" />
-                        <stop
-                            offset="1"
-                            stopColor="#93c5fd"
-                            stopOpacity="0.45"
-                        />
-                    </linearGradient>
-                </defs>
-                <rect width="800" height="260" fill="url(#sky)" />
-                <circle
-                    cx="610"
-                    cy="120"
-                    r="64"
-                    fill="#bfdbfe"
-                    opacity="0.28"
-                />
-                <path
-                    d="M250 260 L420 120 L480 170 L560 80 L690 190 L740 150 L800 200 V260Z"
-                    fill="#0b1f3a"
-                    opacity="0.55"
-                />
-                <path
-                    d="M330 260 L500 150 L560 200 L650 130 L800 230 V260Z"
-                    fill="#06142a"
-                    opacity="0.6"
-                />
-            </svg>
-            <Plane
-                aria-hidden
-                className="absolute top-6 right-8 -z-0 hidden size-28 -rotate-12 text-white drop-shadow-xl md:block"
-                strokeWidth={1.2}
-            />
+        <section className="relative isolate flex min-h-52 items-center overflow-hidden rounded-2xl border border-blue-100 p-6 sm:p-8">
+            {/* Pale sky, clouds and flight path (shared artwork, see sky.tsx). */}
+            <SkyBackdrop />
+            {/* Text block: dark text on the light sky for easy reading. */}
             <div className="relative max-w-md space-y-2">
-                <p className="text-sm font-medium text-blue-100">{eyebrow}</p>
-                <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <p className="text-sm font-semibold text-brand">{eyebrow}</p>
+                <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                     {title}
                 </h2>
-                <p className="text-sm text-blue-50/90">{text}</p>
+                <p className="text-sm text-soft">{text}</p>
             </div>
+            {/* The aircraft sits on the right and is hidden on narrow screens to avoid crowding the text. */}
+            <Jetliner className="absolute top-1/2 right-4 hidden w-64 -translate-y-1/2 -rotate-[4deg] drop-shadow-xl md:block" />
         </section>
     );
 }

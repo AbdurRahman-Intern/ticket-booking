@@ -18,6 +18,11 @@ use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
 /**
+ * A person who can log in: platform staff (agency_id is NULL) or an agency admin/employee.
+ *
+ * Roles and permissions come from the Spatie HasRoles trait. Agency users are tied to one agency,
+ * which is what keeps agencies apart in the booking/wallet/refund flow.
+ *
  * @property int $id
  * @property string $name
  * @property string $email
@@ -39,6 +44,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     /**
      * Get the attributes that should be cast.
+     * (password is hashed automatically when set, so it is never stored as plain text.)
      *
      * @return array<string, string>
      */
@@ -61,6 +67,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->belongsTo(Agency::class);
     }
 
+    /**
+     * Whether this user is the platform owner.
+     *
+     * @return bool true only for a user without an agency who has the super_admin role
+     */
     public function isSuperAdmin(): bool
     {
         // Both conditions must hold: an agency account can never act as the owner.

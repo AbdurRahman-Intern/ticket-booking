@@ -7,7 +7,6 @@ use App\Enums\Permission;
 use App\Http\Requests\SearchFlightsRequest;
 use App\Integrations\FlightProviders\ProviderRegistry;
 use App\Models\Airport;
-use App\Models\Setting;
 use App\Services\FlightPricingService;
 use App\Services\FlightSearchService;
 use Illuminate\Http\JsonResponse;
@@ -19,9 +18,24 @@ use Inertia\Response;
 
 class FlightController extends Controller
 {
-    /** The search page. Without query parameters it only shows the search form. */
-    public function index(Request $request, ProviderRegistry $providers): Response
+    /**
+     * The search page. Without query parameters it only shows the search form.
+     *
+     * RULE: a visitor who is not signed in may type a search on the public website,
+     * but is never shown flights or prices. They are sent to the login page instead,
+     * and after signing in they land back on this same search (Laravel remembers the URL).
+     */
+    public function index(Request $request, ProviderRegistry $providers): Response|RedirectResponse
     {
+        // A search was submitted (the form always sends trip_type) by someone who is not signed in.
+        if ($request->user() === null && $request->has('trip_type')) {
+            // guest() stores the wanted URL in the session as the "intended" page,
+            // then redirects to the login page with a short explanation.
+            return redirect()->guest(route('login'))
+                ->with('status', 'Please sign in with your agency account to see flights and prices.');
+        }
+
+        // Signed-in users still need the permission to search.
         $this->authorizeSearch($request);
 
         $criteria = $request->has('trip_type') ? app(SearchFlightsRequest::class)->validated() : null;
@@ -36,9 +50,18 @@ class FlightController extends Controller
         ]);
     }
 
-    /** JSON results of ONE provider; the page requests all providers in parallel. */
+    /**
+     * JSON results of ONE provider; the page requests all providers in parallel.
+     *
+     * This is the endpoint that actually returns fares, so the "no flights for guests"
+     * rule is enforced HERE on the server too. Hiding the page alone would not be enough,
+     * because anyone could call this URL directly.
+     */
     public function offers(SearchFlightsRequest $request, FlightSearchService $search): JsonResponse
     {
+        // 401 = "not signed in". The browser never receives a single fare or price.
+        abort_if($request->user() === null, 401, 'Sign in to see flights.');
+
         $this->authorizeSearch($request);
         $user = $request->user();
         $currency = $user?->agency?->wallet?->currency ?? 'USD';
@@ -78,14 +101,20 @@ class FlightController extends Controller
         ]);
     }
 
+    /**
+     * Who may use the search page. Only signed-in users with the "search flights"
+     * permission. Guests may only see the empty search form (no results, no prices).
+     */
     private function authorizeSearch(Request $request): void
     {
         $user = $request->user();
 
-        if ($user) {
-            abort_unless($user->can(Permission::SearchFlights->value), 403);
-        } else {
-            abort_unless(Setting::value('public_search_enabled') === '1', 404);
+        // A guest viewing the empty form is allowed; results are blocked elsewhere.
+        if ($user === null) {
+            return;
         }
+
+        // Signed-in users must hold the permission; Laravel answers 403 otherwise.
+        abort_unless($user->can(Permission::SearchFlights->value), 403);
     }
 }

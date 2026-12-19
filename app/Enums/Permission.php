@@ -21,14 +21,27 @@ enum Permission: string
     case ViewReports = 'reports.view';
     case ManageAgency = 'agency.manage';
 
+    /**
+     * A readable name for screens, made from the case name ("ViewWallet" -> "View wallet").
+     *
+     * @return string the label
+     */
     public function label(): string
     {
+        // Put a space before every capital letter except the first, then lower-case and capitalise.
         return ucfirst(strtolower(preg_replace('/(?<!^)[A-Z]/', ' $0', $this->name)));
     }
 
-    /** Permissions an administrator may delegate to an employee. @return list<self> */
+    /**
+     * Permissions an administrator may delegate to an employee.
+     *
+     * Managing employees, managing the agency and registering deposits (money) are reserved for admins.
+     *
+     * @return list<self> the permissions that can be given to employees
+     */
     public static function delegable(): array
     {
+        // Take every case, drop the three admin-only ones, and renumber the list.
         return array_values(array_filter(self::cases(), fn (self $p) => ! in_array($p, [self::ManageEmployees, self::ManageAgency, self::RegisterDeposits], true)));
     }
 }
