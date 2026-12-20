@@ -1,9 +1,9 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 /** The theme actually applied to the page. */
-export type ResolvedAppearance = 'light' | 'dark';
+export type ResolvedAppearance = "light" | "dark";
 /** What the user may choose. 'system' means "follow the operating system". */
-export type Appearance = ResolvedAppearance | 'system';
+export type Appearance = ResolvedAppearance | "system";
 
 /** What the useAppearance hook returns. */
 export type UseAppearanceReturn = {
@@ -15,21 +15,13 @@ export type UseAppearanceReturn = {
 // Components that want to hear about theme changes register a callback here.
 const listeners = new Set<() => void>();
 // The current choice, kept in a plain module variable (shared by the whole app).
-let currentAppearance: Appearance = 'system';
+let currentAppearance: Appearance = "system";
 
 /** True if the operating system prefers dark mode. Unused for styling while dark mode is off. */
-const prefersDark = (): boolean => {
-    // On the server there is no window, so answer "not dark".
-    if (typeof window === 'undefined') {
-        return false;
-    }
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-};
 
 /** Saves a cookie (so the server could read the choice too). `days` is how long it lasts. */
 const setCookie = (name: string, value: string, days = 365): void => {
-    if (typeof document === 'undefined') {
+    if (typeof document === "undefined") {
         return;
     }
 
@@ -42,7 +34,7 @@ const setCookie = (name: string, value: string, days = 365): void => {
 const getStoredAppearance = (): Appearance => {
     // The design is light-only, so any previously saved "dark" or "system" choice is ignored.
     // The design is light-only, so any previously saved "dark" or "system" choice is ignored.
-    return 'light';
+    return "light";
 };
 
 // Dark mode is switched off for the whole application (light, premium look only).
@@ -54,7 +46,7 @@ const isDarkMode = (_appearance: Appearance): boolean => {
 
 /** Puts the `dark` class and the browser colour scheme on the <html> element to match. */
 const applyTheme = (appearance: Appearance): void => {
-    if (typeof document === 'undefined') {
+    if (typeof document === "undefined") {
         return;
     }
 
@@ -62,9 +54,9 @@ const applyTheme = (appearance: Appearance): void => {
     const isDark = isDarkMode(appearance);
 
     // Tailwind's dark: styles only apply when <html> has the "dark" class.
-    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.classList.toggle("dark", isDark);
     // Tells the browser to draw scrollbars and form controls in the same scheme.
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
 };
 
 /** Lets React subscribe to the shared appearance value (used by useSyncExternalStore). */
@@ -81,11 +73,11 @@ const notify = (): void => listeners.forEach((listener) => listener());
 
 /** Gets the "prefers dark" media query object (null on the server). */
 const mediaQuery = (): MediaQueryList | null => {
-    if (typeof window === 'undefined') {
+    if (typeof window === "undefined") {
         return null;
     }
 
-    return window.matchMedia('(prefers-color-scheme: dark)');
+    return window.matchMedia("(prefers-color-scheme: dark)");
 };
 
 /** Re-applies the theme when the operating system switches between light and dark. */
@@ -94,15 +86,15 @@ const handleSystemThemeChange = (): void => applyTheme(currentAppearance);
 /** Runs once when the app starts (see app.tsx) to set the initial theme. */
 export function initializeTheme(): void {
     // Skip on the server (no browser APIs there).
-    if (typeof window === 'undefined') {
+    if (typeof window === "undefined") {
         return;
     }
 
     // First visit: store "system" so the key exists. (The stored value is not read back;
     // getStoredAppearance always returns 'light'.)
-    if (!localStorage.getItem('appearance')) {
-        localStorage.setItem('appearance', 'system');
-        setCookie('appearance', 'system');
+    if (!localStorage.getItem("appearance")) {
+        localStorage.setItem("appearance", "system");
+        setCookie("appearance", "system");
     }
 
     // Always light at start.
@@ -112,7 +104,7 @@ export function initializeTheme(): void {
 
     // Set up system theme change listener
     // The listener lives as long as the page, so it is never removed.
-    mediaQuery()?.addEventListener('change', handleSystemThemeChange);
+    mediaQuery()?.addEventListener("change", handleSystemThemeChange);
 }
 
 /**
@@ -125,23 +117,23 @@ export function useAppearance(): UseAppearanceReturn {
     const appearance: Appearance = useSyncExternalStore(
         subscribe,
         () => currentAppearance,
-        () => 'system',
+        () => "system",
     );
 
     // The theme that is really in effect (never 'system'). Always 'light' while dark is off.
     const resolvedAppearance: ResolvedAppearance = isDarkMode(appearance)
-        ? 'dark'
-        : 'light';
+        ? "dark"
+        : "light";
 
     // Called when the user picks a theme: saves it, applies it and tells subscribers.
     const updateAppearance = (mode: Appearance): void => {
         currentAppearance = mode;
 
         // Store in localStorage for client-side persistence...
-        localStorage.setItem('appearance', mode);
+        localStorage.setItem("appearance", mode);
 
         // Store in cookie for SSR...
-        setCookie('appearance', mode);
+        setCookie("appearance", mode);
 
         // Apply it to <html> (still light, because dark mode is disabled).
         applyTheme(mode);

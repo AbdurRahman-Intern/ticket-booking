@@ -1,31 +1,26 @@
 /** Building blocks for the dashboards: banner, stat tiles with sparklines, donut, panels. */
-import { Link } from '@inertiajs/react';
-import {
-    ArrowDownRight,
-    ArrowUpRight,
-    ChevronRight,
-    Plane,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { PlacePhoto } from '@/components/aet/photos';
-import { SkyBackdrop } from '@/components/aet/sky';
-import { cn } from '@/lib/utils';
+import { Link } from "@inertiajs/react";
+import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { PlacePhoto } from "@/components/aet/photos";
+import { SkyBackdrop } from "@/components/aet/sky";
+import { cn } from "@/lib/utils";
 
 export const tones = {
-    brand: 'bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400',
-    blue: 'bg-sky-100 text-sky-600 dark:bg-sky-950 dark:text-sky-400',
-    amber: 'bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400',
-    violet: 'bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-400',
-    green: 'bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-400',
+    brand: "bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400",
+    blue: "bg-sky-100 text-sky-600 dark:bg-sky-950 dark:text-sky-400",
+    amber: "bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400",
+    violet: "bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-400",
+    green: "bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-400",
 };
 export type Tone = keyof typeof tones;
 const lineColor: Record<Tone, string> = {
-    brand: '#2563eb',
-    blue: '#0ea5e9',
-    amber: '#f97316',
-    violet: '#8b5cf6',
-    green: '#16a34a',
+    brand: "#2563eb",
+    blue: "#0ea5e9",
+    amber: "#f97316",
+    violet: "#8b5cf6",
+    green: "#16a34a",
 };
 
 /** Percent change of the latest week against the week before. Null when there is no base. */
@@ -38,7 +33,7 @@ export function trendOf(values: number[]): number | null {
 
 export function Sparkline({
     values,
-    tone = 'brand',
+    tone = "brand",
     className,
 }: {
     values: number[];
@@ -58,15 +53,15 @@ export function Sparkline({
             viewBox="0 0 100 30"
             preserveAspectRatio="none"
             aria-hidden
-            className={cn('h-9 w-24', className)}
+            className={cn("h-9 w-24", className)}
         >
             <polygon
-                points={`0,30 ${points.join(' ')} 100,30`}
+                points={`0,30 ${points.join(" ")} 100,30`}
                 fill={color}
                 opacity="0.12"
             />
             <polyline
-                points={points.join(' ')}
+                points={points.join(" ")}
                 fill="none"
                 stroke={color}
                 strokeWidth="1.8"
@@ -81,7 +76,7 @@ export function StatTile({
     label,
     value,
     icon: Icon,
-    tone = 'brand',
+    tone = "brand",
     series,
     hint,
     href,
@@ -100,7 +95,7 @@ export function StatTile({
             <div className="flex items-center gap-3">
                 <span
                     className={cn(
-                        'grid size-11 shrink-0 place-items-center rounded-xl',
+                        "grid size-11 shrink-0 place-items-center rounded-xl",
                         tones[tone],
                     )}
                 >
@@ -117,8 +112,8 @@ export function StatTile({
                 {trend !== null ? (
                     <p
                         className={cn(
-                            'flex items-center gap-0.5 text-xs font-semibold',
-                            trend >= 0 ? 'text-success' : 'text-danger',
+                            "flex items-center gap-0.5 text-xs font-semibold",
+                            trend >= 0 ? "text-success" : "text-danger",
                         )}
                     >
                         {trend >= 0 ? (
@@ -126,13 +121,13 @@ export function StatTile({
                         ) : (
                             <ArrowDownRight className="size-3.5" />
                         )}
-                        {Math.abs(trend).toFixed(1)}%{' '}
+                        {Math.abs(trend).toFixed(1)}%{" "}
                         <span className="font-normal text-soft">
                             vs prior week
                         </span>
                     </p>
                 ) : (
-                    <p className="text-xs text-soft">{hint ?? '\u00a0'}</p>
+                    <p className="text-xs text-soft">{hint ?? "\u00a0"}</p>
                 )}
                 {series && (
                     <Sparkline
@@ -208,13 +203,13 @@ export function Panel({
     return (
         <section
             className={cn(
-                'min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-xs',
+                "min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-xs",
                 className,
             )}
         >
             <header className="mb-4 flex items-center justify-between gap-3">
                 <h2 className="flex items-center gap-2 font-display text-[15px] font-bold">
-                    {Icon && <Icon className="size-4 text-brand" aria-hidden />}{' '}
+                    {Icon && <Icon className="size-4 text-brand" aria-hidden />}{" "}
                     {title}
                 </h2>
                 {action && (
@@ -222,7 +217,7 @@ export function Panel({
                         href={action.href}
                         className="flex items-center gap-0.5 text-xs font-semibold text-brand hover:underline"
                     >
-                        {action.label}{' '}
+                        {action.label}{" "}
                         <ChevronRight className="size-3.5" aria-hidden />
                     </Link>
                 )}
@@ -256,13 +251,13 @@ export function FeatureList({
 
 export function QuickActions({
     items,
-    cols = 'sm:grid-cols-4',
+    cols = "sm:grid-cols-4",
 }: {
     items: { label: string; href: string; icon: LucideIcon }[];
     cols?: string;
 }) {
     return (
-        <div className={cn('grid grid-cols-2 gap-2', cols)}>
+        <div className={cn("grid grid-cols-2 gap-2", cols)}>
             {items.map(({ label, href, icon: Icon }) => (
                 <Link
                     key={label}
@@ -329,7 +324,7 @@ export function Donut({
                 </svg>
                 <div className="absolute inset-0 grid place-content-center text-center">
                     <span className="font-display text-2xl font-extrabold tabular-nums">
-                        {total.toLocaleString('en-US')}
+                        {total.toLocaleString("en-US")}
                     </span>
                     <span className="text-xs text-soft">{label}</span>
                 </div>
@@ -348,10 +343,10 @@ export function Donut({
                             {i.label}
                         </span>
                         <span className="whitespace-nowrap text-soft tabular-nums">
-                            {i.count.toLocaleString('en-US')} ·{' '}
+                            {i.count.toLocaleString("en-US")} ·{" "}
                             {total
                                 ? ((i.count / total) * 100).toFixed(1)
-                                : '0.0'}
+                                : "0.0"}
                             %
                         </span>
                     </li>
@@ -371,7 +366,7 @@ export function MiniBars({
     const max = Math.max(...values, 1);
 
     return (
-        <div aria-hidden className={cn('flex h-16 items-end gap-1', className)}>
+        <div aria-hidden className={cn("flex h-16 items-end gap-1", className)}>
             {values.map((v, i) => (
                 <span
                     key={i}
