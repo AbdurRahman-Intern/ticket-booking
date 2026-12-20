@@ -2,15 +2,9 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import {
     ArrowRight,
     BadgeCheck,
-    Building2,
-    CalendarCheck,
-    CheckCircle2,
     FileCheck2,
     Fingerprint,
-    Globe,
     Handshake,
-    Headphones,
-    Home as HomeIcon,
     KeyRound,
     Layers,
     Lock,
@@ -19,19 +13,13 @@ import {
     RotateCcw,
     ScrollText,
     ShieldCheck,
-    Tags,
     Wallet,
-    Zap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import FlightSearchForm from '@/components/aet/flight-search';
-import {
-    AirplaneWindow,
-    Cloud,
-    Jetliner,
-    SkyBackdrop,
-} from '@/components/aet/sky';
+import { PlacePhoto } from '@/components/aet/photos';
+import { Cloud, SkyBackdrop } from '@/components/aet/sky';
 import { Field, RadioGroup, Textarea } from '@/components/aet/form';
 import { Button, buttonClasses } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -54,16 +42,6 @@ const services: Card[] = [
         'Compare options from connected providers in one place.',
     ],
     [
-        Globe,
-        'International flight booking',
-        'Reservations for routes across borders.',
-    ],
-    [
-        HomeIcon,
-        'Domestic flight booking',
-        'Routes between cities in Afghanistan.',
-    ],
-    [
         Handshake,
         'Travel agency partnerships',
         'A dedicated workspace and wallet for each partner.',
@@ -74,19 +52,9 @@ const services: Card[] = [
         'Permission-controlled issuing with a full audit trail.',
     ],
     [
-        CalendarCheck,
-        'Reservation management',
-        'Follow every booking from reservation to ticket.',
-    ],
-    [
         RotateCcw,
         'Cancellation and refunds',
         'Request and track refunds online.',
-    ],
-    [
-        Headphones,
-        'Customer support',
-        'Our team helps partner agencies directly.',
     ],
 ];
 
@@ -96,29 +64,16 @@ const reasons: Card[] = [
         'Ready for multiple airlines',
         'Airline integrations are added as commercial agreements are completed.',
     ],
-    [Tags, 'Competitive pricing', 'Compare fares before you choose.'],
     [
         ShieldCheck,
         'Secure booking system',
         'Two-factor sign-in, passkeys and isolated agency data.',
-    ],
-    [Zap, 'Fast flight search', 'Results appear as each provider answers.'],
-    [
-        Building2,
-        'Professional agency network',
-        'Accounts are approved by the platform owner.',
     ],
     [
         ReceiptText,
         'Transparent service fees',
         'The fee is shown before you confirm.',
     ],
-    [
-        BadgeCheck,
-        'Reliable ticket management',
-        'Clear statuses and protection against duplicate charges.',
-    ],
-    [Headphones, 'Dedicated support', 'A direct line for partner agencies.'],
 ];
 
 const trust: [LucideIcon, string][] = [
@@ -461,17 +416,19 @@ export default function Home({
 
                     {/* Right column: the aircraft with two small reassurance chips floating around it. */}
                     <div className="relative mx-auto w-full max-w-xl">
-                        {/* A slight tilt makes the jet look like it is climbing. */}
-                        <Jetliner className="-rotate-[5deg] drop-shadow-[0_30px_40px_rgba(37,99,235,0.25)]" />
+                        {/* Two photos side by side; the right one sits lower for a relaxed, layered look. */}
+                        <div className="grid grid-cols-2 items-start gap-4">
+                            <PlacePhoto
+                                name="citadel"
+                                className="aspect-[3/4] w-full"
+                            />
+                            <PlacePhoto
+                                name="pool"
+                                className="mt-10 aspect-[3/4] w-full"
+                            />
+                        </div>
 
                         {/* Floating chips are decoration; they only state facts about how the platform works. */}
-                        <div className="absolute -top-2 left-0 flex items-center gap-2 rounded-2xl border border-blue-100 bg-white/90 px-4 py-2.5 text-sm font-semibold shadow-xl shadow-blue-900/10 backdrop-blur">
-                            <ShieldCheck
-                                className="size-5 text-emerald-600"
-                                aria-hidden
-                            />
-                            Verified partner agencies
-                        </div>
                         <div className="absolute right-0 -bottom-6 flex items-center gap-2 rounded-2xl border border-blue-100 bg-white/90 px-4 py-2.5 text-sm font-semibold shadow-xl shadow-blue-900/10 backdrop-blur">
                             <BadgeCheck
                                 className="size-5 text-brand"
@@ -609,13 +566,6 @@ export default function Home({
                                 <p className="text-sm text-soft">
                                     {p.city}, {p.country}
                                 </p>
-                                <p className="mt-1 flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800 dark:bg-green-950 dark:text-green-300">
-                                    <CheckCircle2
-                                        className="size-3.5"
-                                        aria-hidden
-                                    />{' '}
-                                    Approved partner
-                                </p>
                                 {p.website && (
                                     <a
                                         href={p.website}
@@ -660,9 +610,12 @@ export default function Home({
                             Become a Partner <ArrowRight />
                         </a>
                     </div>
-                    {/* The cabin-window picture, hidden on very small screens to keep the band compact. */}
-                    <div className="relative mx-auto hidden w-44 md:block">
-                        <AirplaneWindow className="drop-shadow-2xl" />
+                    {/* A photo on the right, hidden on very small screens to keep the band compact. */}
+                    <div className="relative mx-auto hidden w-56 md:block">
+                        <PlacePhoto
+                            name="green"
+                            className="aspect-square w-full"
+                        />
                     </div>
                 </div>
             </section>

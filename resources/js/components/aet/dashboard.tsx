@@ -8,7 +8,8 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Jetliner, SkyBackdrop } from '@/components/aet/sky';
+import { PlacePhoto } from '@/components/aet/photos';
+import { SkyBackdrop } from '@/components/aet/sky';
 import { cn } from '@/lib/utils';
 
 export const tones = {
@@ -182,8 +183,11 @@ export function HeroBanner({
                 </h2>
                 <p className="text-sm text-soft">{text}</p>
             </div>
-            {/* The aircraft sits on the right and is hidden on narrow screens to avoid crowding the text. */}
-            <Jetliner className="absolute top-1/2 right-4 hidden w-64 -translate-y-1/2 -rotate-[4deg] drop-shadow-xl md:block" />
+            {/* A photo sits on the right and is hidden on narrow screens to avoid crowding the text. */}
+            <PlacePhoto
+                name="square"
+                className="absolute top-1/2 right-6 hidden h-36 w-56 -translate-y-1/2 md:block"
+            />
         </section>
     );
 }

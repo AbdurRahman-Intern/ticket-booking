@@ -5,7 +5,6 @@
  */
 import { Link, usePage } from '@inertiajs/react';
 import {
-    BadgeCheck,
     Bell,
     BookOpen,
     Building2,
@@ -19,7 +18,6 @@ import {
     RotateCcw,
     Search,
     Settings,
-    ShieldCheck,
     Ticket,
     UserCog,
     Users,
@@ -49,13 +47,13 @@ const nav = (
 const main: NavLink[] = [
     nav('Home', '/dashboard', Home),
     nav('Flights', '/flights', Search, 'flights.search'),
-    nav('My trips', '/bookings', BookOpen, 'bookings.view'),
-    nav('Wallet', '/transactions', Wallet, 'wallet.view'),
-    nav('Travellers', '/passengers', Users, 'passengers.manage'),
 ];
 
 /** Everything else lives under "More" so the top bar stays quiet. */
 const more: NavLink[] = [
+    nav('My trips', '/bookings', BookOpen, 'bookings.view'),
+    nav('Wallet', '/transactions', Wallet, 'wallet.view'),
+    nav('Travellers', '/passengers', Users, 'passengers.manage'),
     nav('Issued tickets', '/tickets', Ticket, 'bookings.view'),
     nav('Add funds', '/deposits', CreditCard, 'deposits.create'),
     nav('Refund requests', '/refunds', RotateCcw, 'bookings.view'),
@@ -165,13 +163,6 @@ export default function AgencyShell({ children }: { children: ReactNode }) {
                         )}
                     </nav>
                     <div className="ml-auto flex items-center gap-1 lg:ml-0">
-                        <span
-                            title="This account is verified by ATAFlights. Every action is recorded in your agency's history."
-                            className="mr-2 hidden items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 xl:flex dark:bg-emerald-950 dark:text-emerald-300"
-                        >
-                            <ShieldCheck className="size-4" aria-hidden />{' '}
-                            Verified partner
-                        </span>
                         <ThemeToggle />
                         <Link
                             href="/notifications"
@@ -212,13 +203,6 @@ export default function AgencyShell({ children }: { children: ReactNode }) {
                                         </p>
                                         <p className="truncate text-xs text-soft">
                                             {auth.agency?.name}
-                                        </p>
-                                        <p className="mt-1 flex items-center gap-1 text-xs text-emerald-600">
-                                            <BadgeCheck
-                                                className="size-3.5"
-                                                aria-hidden
-                                            />{' '}
-                                            Verified · {auth.agency?.code}
                                         </p>
                                     </div>
                                     <Link

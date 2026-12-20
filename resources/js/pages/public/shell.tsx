@@ -1,6 +1,7 @@
 /** Header and footer shared by all public pages. */
 import { Link, usePage } from '@inertiajs/react';
 import {
+    ChevronDown,
     Facebook,
     Instagram,
     Linkedin,
@@ -33,6 +34,7 @@ export default function PublicShell({
     children: ReactNode;
 }) {
     const [open, setOpen] = useState(false);
+    const [more, setMore] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const signedIn = Boolean(usePage().props.auth.user);
     const social = [
@@ -85,7 +87,8 @@ export default function PublicShell({
                         aria-label="Website"
                         className="ml-auto hidden items-center gap-1 text-sm font-semibold lg:flex"
                     >
-                        {links.map(([label, href]) => (
+                        {/* Only two links stay visible; everything else is tucked into "More". */}
+                        {links.slice(0, 2).map(([label, href]) => (
                             <a
                                 key={label}
                                 href={href}
@@ -94,6 +97,37 @@ export default function PublicShell({
                                 {label}
                             </a>
                         ))}
+                        <div
+                            className="relative"
+                            onBlur={(e) =>
+                                !e.currentTarget.contains(e.relatedTarget) &&
+                                setMore(false)
+                            }
+                        >
+                            <button
+                                type="button"
+                                aria-expanded={more}
+                                onClick={() => setMore(!more)}
+                                className="flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-ink/75 transition-colors hover:bg-brand-soft hover:text-brand"
+                            >
+                                More{' '}
+                                <ChevronDown className="size-4" aria-hidden />
+                            </button>
+                            {more && (
+                                <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-line bg-surface p-2 shadow-2xl shadow-slate-900/10">
+                                    {links.slice(2).map(([label, href]) => (
+                                        <a
+                                            key={label}
+                                            href={href}
+                                            onClick={() => setMore(false)}
+                                            className="block rounded-xl px-3 py-2 hover:bg-brand-soft hover:text-brand"
+                                        >
+                                            {label}
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     </nav>
                     <div className="ml-auto flex items-center gap-2 lg:ml-3">
                         <ThemeToggle />

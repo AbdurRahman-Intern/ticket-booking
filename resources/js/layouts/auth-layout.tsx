@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
-import { Jetliner, SkyBackdrop } from '@/components/aet/sky';
+import { PlacePhoto } from '@/components/aet/photos';
+import { SkyBackdrop } from '@/components/aet/sky';
 import { Logo, ThemeToggle } from '@/components/aet/ui';
 
 /**
@@ -30,8 +31,11 @@ export default function AuthLayout({
                     <Logo />
                 </Link>
                 <div className="space-y-6">
-                    {/* The aircraft is the visual centre of the panel. */}
-                    <Jetliner className="mx-auto max-w-md drop-shadow-xl" />
+                    {/* A photo is the visual centre of the panel. */}
+                    <PlacePhoto
+                        name="citadel"
+                        className="mx-auto aspect-[16/9] w-full max-w-md"
+                    />
                     <div className="max-w-md space-y-3">
                         <p className="font-display text-3xl font-extrabold tracking-tight text-ink">
                             One workspace for your agency's flights and funds.
